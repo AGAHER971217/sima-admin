@@ -6,18 +6,18 @@
 <title>Panel Admin SIMA · admin.simainfocitricos.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d1117; --card:#151b24; --inner:#171e28; --border:#262f3c;
-  --text:#e8ecf1; --muted:#98a2b3; --dim:#6e7a8c;
-  --olivo:#7a9a3d; --naranja:#c2410c; --ambar:#d97706; --rojo:#dc4a4a;
-  --verde:#3f9d6c; --azul:#5b83b4;
+  --bg:#0B1220; --card:#131C2E; --inner:#0F1830; --border:#22304A;
+  --text:#E5E7EB; --muted:#8A94A6; --dim:#64748B;
+  --olivo:#22C55E; --naranja:#F59E0B; --ambar:#F59E0B; --rojo:#EF4444;
+  --verde:#22C55E; --azul:#3B82F6;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;margin:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 a{color:var(--azul)}
 button{font-family:inherit;cursor:pointer}
@@ -34,10 +34,10 @@ input,select{font-family:inherit}
 .chip b{color:var(--text);font-weight:700}
 .btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:6px;padding:8px 14px;font-size:14px;font-weight:600}
 .btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--olivo);border-color:var(--olivo);color:#f2f6e8}
-.btn.aprobar{background:#5c7a26;border-color:#5c7a26;color:#f2f6e8}
-.btn.rechazar{background:transparent;border:1px solid rgba(220,74,74,.4);color:#e79a9a}
-.btn.danger{background:transparent;border:1px solid rgba(220,74,74,.4);color:#e79a9a}
+.btn.primary{background:var(--olivo);border-color:var(--olivo);color:#fff}
+.btn.aprobar{background:#16A34A;border-color:#16A34A;color:#fff}
+.btn.rechazar{background:transparent;border:1px solid rgba(239,68,68,.45);color:#FCA5A5}
+.btn.danger{background:transparent;border:1px solid rgba(239,68,68,.45);color:#FCA5A5}
 .btn.ghost{background:transparent}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.small{padding:5px 10px;font-size:13px}
@@ -61,26 +61,26 @@ aside.col{background:transparent;display:flex;flex-direction:column;gap:18px;pos
 .card.inner{background:var(--inner);border-radius:8px}
 section.sec{display:none}
 section.sec.activo{display:block}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.kpi .v{font-family:"Source Serif 4",Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.kpi .v{font-family:Manrope,system-ui,sans-serif;font-size:34px;font-weight:800;line-height:1.1}
 .kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
-.kpi .v.olivo{color:#a8c46a}.kpi .v.naranja{color:#f08a4b}.kpi .v.ambar{color:#e8a33d}
+.kpi .v.olivo{color:#4ADE80}.kpi .v.naranja{color:#FBBF24}.kpi .v.ambar{color:#FBBF24}.kpi .v.rojo{color:#F87171}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
 tr:last-child td{border-bottom:0}
 .tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid var(--border)}
-.tag.verde{color:#8fd0a8;border-color:rgba(63,157,108,.5)}
-.tag.ambar{color:#e8a33d;border-color:rgba(217,119,6,.5)}
-.tag.rojo{color:#e79a9a;border-color:rgba(220,74,74,.5)}
+.tag.verde{color:#4ADE80;border-color:rgba(34,197,94,.5)}
+.tag.ambar{color:#FBBF24;border-color:rgba(245,158,11,.5)}
+.tag.rojo{color:#FCA5A5;border-color:rgba(239,68,68,.5)}
 .tag.gris{color:var(--muted)}
-.tag.azul{color:#9db8d8;border-color:rgba(91,131,180,.5)}
+.tag.azul{color:#93C5FD;border-color:rgba(59,130,246,.5)}
 .rep{border:1px solid var(--border);border-radius:8px;background:var(--inner);padding:14px;margin-bottom:12px}
 .rep .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .rep .folio{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
-.rep .prod{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:700}
-.rep .precio{margin-left:auto;font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:700;color:#a8c46a}
+.rep .prod{font-family:Manrope,system-ui,sans-serif;font-size:19px;font-weight:700}
+.rep .precio{margin-left:auto;font-family:Manrope,system-ui,sans-serif;font-size:22px;font-weight:800;color:#4ADE80}
 .rep .meta{color:var(--muted);font-size:13px;margin:6px 0 10px}
 .rep .meta b{color:var(--text)}
 .rep .acc{display:flex;gap:8px;flex-wrap:wrap}
@@ -144,7 +144,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
     <h2>Panel Admin SIMA</h2>
     <p>Consola de administración de SIMA InfoCítricos. Solo entra el administrador, con su cuenta de Google. Sin sesión no se ve ningún dato.</p>
     <button class="btn primary" id="btnGoogle" type="button">Continuar con Google</button>
-    <p id="loginError" class="hidden" style="color:#e79a9a;margin-top:12px"></p>
+    <p id="loginError" class="hidden" style="color:#FCA5A5;margin-top:12px"></p>
     <p style="font-size:12px;color:var(--dim)">Si el login con Google no está activado en el servidor, avísale al administrador del sistema.</p>
   </div>
 </div>
@@ -178,6 +178,18 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
         <div class="kpi"><div class="v olivo" id="kpiUsuarios">–</div><div class="l">Usuarios registrados</div></div>
         <div class="kpi"><div class="v naranja" id="kpiPuntos">–</div><div class="l">Puntos de captura activos</div></div>
         <div class="kpi"><div class="v ambar" id="kpiRevision">–</div><div class="l">Reportes en revisión</div></div>
+        <div class="kpi"><div class="v rojo" id="kpiPublicados">–</div><div class="l">Precios publicados</div></div>
+        <div class="kpi"><div class="v" id="kpiSugerencias">–</div><div class="l">Sugerencias por revisar</div></div>
+      </div>
+      <div class="aviso"><b>Congelamiento activo:</b> la app SIMA solo permite entrar a los administradores por ahora. Esta consola ya era solo para administradores y no cambia.</div>
+      <div class="card">
+        <h2>Precios por día · velas</h2>
+        <p class="sub">Cada vela es un día con reportes: apertura = primer precio del día, cierre = último, mechas = mínimo y máximo. Días sin reportes no tienen vela. Se dibuja el cultivo con más reportes.</p>
+        <div id="graficoVelas"><p class="vacio">Cargando gráfico en vivo…</p></div>
+      </div>
+      <div class="card">
+        <h2>Precios publicados</h2>
+        <div id="pubResumen"><p class="vacio">Cargando datos en vivo…</p></div>
       </div>
       <div class="card">
         <h2>Panel general</h2>
@@ -265,8 +277,13 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
       <div class="rowline"><span class="k">Usuarios</span><span class="num" id="resUsuarios">–</span></div>
       <div class="rowline"><span class="k">Puntos activos</span><span class="num" id="resPuntos">–</span></div>
       <div class="rowline"><span class="k">En revisión</span><span class="num" id="resRevision">–</span></div>
+      <div class="rowline"><span class="k">Publicados</span><span class="num" id="resPublicados">–</span></div>
       <div class="rowline"><span class="k">Sugerencias por revisar</span><span class="num" id="resSug">–</span></div>
       <div class="rowline"><span class="k">Última lectura</span><span class="num" id="resHora">–</span></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h3>Puntos SIMA</h3>
+      <div id="nivelesPuntos"><p class="sub" style="margin-bottom:0">Cargando niveles en vivo…</p></div>
     </div>
     <div class="card" style="margin-bottom:0">
       <h3>Reglas de esta consola</h3>
@@ -452,28 +469,128 @@ function cargarConteos(){
   var cp = cliente.from("puntos_captura").select("id_punto", { count: "exact", head: true }).eq("activo", true);
   var cr = cliente.from("reportes_precio").select("id", { count: "exact", head: true }).eq("estado", "en_revision");
   var cs = cliente.from("puntos_sugeridos").select("id", { count: "exact", head: true }).in("estado", ["pendiente", "verificado"]);
-  return Promise.all([cu, cp, cr, cs]).then(function(rs){
+  var ca = cliente.from("reportes_precio").select("id", { count: "exact", head: true }).eq("estado", "aprobado");
+  return Promise.all([cu, cp, cr, cs, ca]).then(function(rs){
     var nU = (rs[0].error) ? null : rs[0].count;
     var nP = (rs[1].error) ? null : rs[1].count;
     var nR = (rs[2].error) ? null : rs[2].count;
     var nS = (rs[3].error) ? null : rs[3].count;
+    var nA = (rs[4].error) ? null : rs[4].count;
     $("kpiUsuarios").textContent = (nU == null) ? "–" : String(nU);
     $("kpiPuntos").textContent = (nP == null) ? "–" : String(nP);
     $("kpiRevision").textContent = (nR == null) ? "–" : String(nR);
+    $("kpiPublicados").textContent = (nA == null) ? "–" : String(nA);
+    $("kpiSugerencias").textContent = (nS == null) ? "–" : String(nS);
     $("resUsuarios").textContent = (nU == null) ? "–" : String(nU);
     $("resPuntos").textContent = (nP == null) ? "–" : String(nP);
     $("resRevision").textContent = (nR == null) ? "–" : String(nR);
+    $("resPublicados").textContent = (nA == null) ? "–" : String(nA);
     $("resSug").textContent = (nS == null) ? "–" : String(nS);
     $("navVerif").textContent = (nR == null) ? "–" : String(nR);
     $("navSug").textContent = (nS == null) ? "–" : String(nS);
     $("resHora").textContent = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
     var partes = [];
-    partes.push("<p><b>" + ((nU == null) ? "–" : nU) + "</b> usuarios registrados · <b>" + ((nP == null) ? "–" : nP) + "</b> puntos activos · <b>" + ((nR == null) ? "–" : nR) + "</b> reportes esperando revisión · <b>" + ((nS == null) ? "–" : nS) + "</b> sugerencias por revisar.</p>");
-    if (rs[0].error || rs[1].error || rs[2].error) partes.push('<p class="sub">Algún conteo no se pudo leer (revisa tu conexión y pulsa «Actualizar datos»).</p>');
+    partes.push("<p><b>" + ((nU == null) ? "–" : nU) + "</b> usuarios registrados · <b>" + ((nP == null) ? "–" : nP) + "</b> puntos activos · <b>" + ((nR == null) ? "–" : nR) + "</b> reportes esperando revisión · <b>" + ((nA == null) ? "–" : nA) + "</b> precios publicados · <b>" + ((nS == null) ? "–" : nS) + "</b> sugerencias por revisar.</p>");
+    if (rs[0].error || rs[1].error || rs[2].error || rs[4].error) partes.push('<p class="sub">Algún conteo no se pudo leer (revisa tu conexión y pulsa «Actualizar datos»).</p>');
     $("panelResumen").innerHTML = partes.join("");
+    renderPublicados(nA, nR);
   }).catch(function(){
     $("panelResumen").innerHTML = '<p class="vacio">No se pudieron leer los conteos. Revisa tu conexión y pulsa «Actualizar datos».</p>';
   });
+}
+
+/* Precios publicados: estado vacío honesto cuando todavía no hay ninguno. */
+function renderPublicados(nA, nR){
+  var box = $("pubResumen");
+  if (!box) return;
+  if (nA == null) { box.innerHTML = '<p class="vacio">No se pudo leer el número de precios publicados.</p>'; return; }
+  if (nA === 0) {
+    box.innerHTML = '<p><b>Sin precios publicados aún.</b></p>' +
+      '<p class="sub">Para publicar un precio hacen falta 3 reportes aprobados de 3 usuarios distintos, del mismo producto y día.' +
+      ((nR == null || nR === 0) ? '' : ' Hay <b>' + nR + '</b> reporte(s) en revisión.') + '</p>';
+    return;
+  }
+  box.innerHTML = '<p><b>' + nA + '</b> precio(s) publicado(s). Se publican solo con 3 reportes aprobados de 3 usuarios distintos, del mismo producto y día.</p>';
+}
+
+/* ---------- Gráfico de velas: agregación por día con datos vivos ----------
+   Una vela por día con reportes (días sin reportes no tienen vela):
+   apertura = primer precio del día, cierre = último, mechas = mínimo y
+   máximo. Se dibuja solo el cultivo con más reportes. Nada inventado. */
+function agruparVelas(filas){
+  var porCultivo = {};
+  (filas || []).forEach(function(f){
+    var p = (f.precio_kg == null || f.precio_kg === "") ? NaN : Number(f.precio_kg);
+    var dia = String(f.fecha_corte || "").slice(0, 10);
+    if (isNaN(p) || !/^\d{4}-\d{2}-\d{2}$/.test(dia)) return;
+    var k = String(f.id_cultivo == null ? "" : f.id_cultivo);
+    (porCultivo[k] = porCultivo[k] || []).push({ p: p, dia: dia, t: String(f.created_at || "") });
+  });
+  var mejor = null, mejorN = 0;
+  Object.keys(porCultivo).forEach(function(k){ if (porCultivo[k].length > mejorN) { mejorN = porCultivo[k].length; mejor = k; } });
+  if (mejor == null) return { cultivo: null, velas: [] };
+  var porDia = {};
+  porCultivo[mejor].forEach(function(r){ (porDia[r.dia] = porDia[r.dia] || []).push(r); });
+  var velas = Object.keys(porDia).sort().map(function(dia){
+    var rs = porDia[dia].slice().sort(function(a, b){ return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+    var ps = rs.map(function(r){ return r.p; });
+    return { dia: dia, open: ps[0], close: ps[ps.length - 1],
+      high: Math.max.apply(null, ps), low: Math.min.apply(null, ps), n: ps.length };
+  });
+  return { cultivo: mejor, velas: velas.slice(-60) };
+}
+function renderVelas(res, nombreCultivo){
+  var box = $("graficoVelas");
+  if (!box) return;
+  if (!res.velas.length) { box.innerHTML = '<p class="vacio">Todavía no hay reportes con precio para dibujar el gráfico de velas.</p>'; return; }
+  var vs = res.velas;
+  var lo = Math.min.apply(null, vs.map(function(v){ return v.low; }));
+  var hi = Math.max.apply(null, vs.map(function(v){ return v.high; }));
+  var pad = Math.max((hi - lo) * 0.1, 0.5);
+  lo -= pad; hi += pad;
+  var Wd = 760, Ht = 240, ml = 56, mr = 10, mt = 10, mb = 24;
+  function X(i){ return ml + (i + 0.5) * (Wd - ml - mr) / vs.length; }
+  function Y(v){ return mt + (1 - (v - lo) / (hi - lo)) * (Ht - mt - mb); }
+  var s = '<svg viewBox="0 0 ' + Wd + ' ' + Ht + '" width="100%" role="img" aria-label="Gráfico de velas de precios por día">';
+  var pasos = 4, k;
+  for (k = 0; k <= pasos; k++){
+    var gv = lo + (hi - lo) * k / pasos;
+    var gy = Y(gv);
+    s += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (Wd - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#22304A" stroke-width="1"/>';
+    s += '<text x="' + (ml - 6) + '" y="' + (gy + 4).toFixed(1) + '" fill="#8A94A6" font-size="11" text-anchor="end">' + dinero(gv) + '</text>';
+  }
+  vs.forEach(function(v, i){
+    var col = (v.close >= v.open) ? "#22C55E" : "#EF4444";
+    var bw = Math.max(4, (Wd - ml - mr) / vs.length * 0.55);
+    var x = X(i);
+    s += '<line x1="' + x.toFixed(1) + '" y1="' + Y(v.high).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + Y(v.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5"/>';
+    s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(Math.max(v.open, v.close)).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(Y(v.open) - Y(v.close))).toFixed(1) + '" fill="' + col + '"/>';
+    if (vs.length <= 31 || i % 2 === 0) s += '<text x="' + x.toFixed(1) + '" y="' + (Ht - 6) + '" fill="#8A94A6" font-size="11" text-anchor="middle">' + esc(v.dia.slice(5)) + '</text>';
+  });
+  s += '</svg>';
+  var last = vs[vs.length - 1];
+  box.innerHTML = '<p class="sub" style="margin-bottom:6px"><b style="color:var(--text)">' + esc(nombreCultivo || "Precios") + ' · $/kg</b> · Último cierre: <b class="num" style="color:var(--text)">' + dinero(last.close) + '</b> (' + esc(last.dia) + ') · ' + vs.length + ' día(s) con reportes</p>' + s;
+}
+function cargarVelas(){
+  var box = $("graficoVelas");
+  if (!box || !cliente || !simaUsuario) return Promise.resolve();
+  return cliente.from("reportes_precio")
+    .select("precio_kg,fecha_corte,created_at,id_cultivo")
+    .order("fecha_corte", { ascending: true }).limit(500)
+    .then(function(r){
+      if (r.error) throw r.error;
+      var res = agruparVelas(r.data || []);
+      if (!res.velas.length) { renderVelas(res, null); return; }
+      return cliente.from("cultivos").select("id_cultivo,nombre,variedad")
+        .then(function(rc){
+          var nombre = null;
+          (rc.data || []).forEach(function(c){ if (String(c.id_cultivo) === String(res.cultivo)) nombre = c.nombre || null; });
+          renderVelas(res, nombre);
+        }, function(){ renderVelas(res, null); });
+    })
+    .catch(function(){
+      box.innerHTML = '<p class="vacio">No se pudo cargar el gráfico. Revisa tu conexión y pulsa «Actualizar datos».</p>';
+    });
 }
 
 /* ---------- Cola de verificación: EXACTA query de cargarReportesEnRevision (PWA ~6108) ---------- */
@@ -607,6 +724,22 @@ function renderUsuarios(){
         '<td class="num">' + esc(u.puntos_sima == null ? 0 : u.puntos_sima) + '</td>' +
         '<td><select class="rol" data-rol-idx="' + i + '" data-rol-actual="' + esc(u.rol || "") + '"' + (esYo ? " disabled" : "") + '>' + opciones + '</select></td></tr>';
     }).join("") + '</tbody></table>';
+  renderNiveles();
+}
+function renderNiveles(){
+  var box = $("nivelesPuntos");
+  if (!box) return;
+  var c = { bronce: 0, plata: 0, oro: 0 };
+  usuariosCache.forEach(function(u){
+    var p = Number(u.puntos_sima) || 0;
+    if (p >= 400) c.oro++;
+    else if (p >= 150) c.plata++;
+    else c.bronce++;
+  });
+  box.innerHTML = '<div class="rowline"><span class="k">Bronce · 0–149</span><span class="num">' + c.bronce + ' usuarios</span></div>' +
+    '<div class="rowline"><span class="k">Plata · 150–399</span><span class="num">' + c.plata + ' usuarios</span></div>' +
+    '<div class="rowline"><span class="k">Oro · VIP · 400+</span><span class="num">' + c.oro + ' usuarios</span></div>' +
+    '<p class="sub" style="margin:8px 0 0">+10 puntos por reporte aprobado. Los puntos los suma el servidor.</p>';
 }
 $("usuariosLista").addEventListener("change", function(e){
   var s = e.target.closest("select[data-rol-idx]");
@@ -868,6 +1001,7 @@ $("csvReportes").addEventListener("click", function(){
 /* ---------- Carga general ---------- */
 function cargarTodo(){
   cargarConteos();
+  cargarVelas();
   cargarCola();
   cargarUsuarios();
   cargarPuntos();
