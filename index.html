@@ -100,6 +100,10 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
 .login-card h2{font-size:26px;margin:10px 0 6px}
 .login-card p{color:var(--muted);font-size:14px}
 .login-card .btn{width:100%;padding:12px;font-size:15px;margin-top:14px}
+.login-card input{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--inner);color:var(--text);font-size:15px;margin-top:10px}
+.login-card input::placeholder{color:var(--dim)}
+.login-sep{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;margin:18px 0 2px}
+.login-sep::before,.login-sep::after{content:"";flex:1;height:1px;background:var(--border)}
 .hidden{display:none!important}
 @media (max-width:1180px){
   .wrap{grid-template-columns:200px 1fr}
@@ -142,8 +146,14 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2f6e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
     </span>
     <h2>Panel Admin SIMA</h2>
-    <p>Consola de administración de SIMA InfoCítricos. Solo entra el administrador, con su cuenta de Google. Sin sesión no se ve ningún dato.</p>
+    <p>Consola de administración de SIMA InfoCítricos. Solo entra el administrador. Sin sesión no se ve ningún dato.</p>
     <button class="btn primary" id="btnGoogle" type="button">Continuar con Google</button>
+    <div class="login-sep">o con correo y contraseña</div>
+    <form id="formLoginCorreo" autocomplete="on">
+      <input type="email" id="loginCorreo" placeholder="Correo electrónico" autocomplete="username" required>
+      <input type="password" id="loginClave" placeholder="Contraseña" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Entrar con correo y contraseña</button>
+    </form>
     <p id="loginError" class="hidden" style="color:#FCA5A5;margin-top:12px"></p>
     <p style="font-size:12px;color:var(--dim)">Si el login con Google no está activado en el servidor, avísale al administrador del sistema.</p>
   </div>
@@ -458,6 +468,31 @@ $("btnGoogle").addEventListener("click", function(){
     .then(function(r){ if (r.error) throw r.error; })
     .catch(function(e){
       err.textContent = "No se pudo abrir el login con Google. Revisa tu conexión e inténtalo de nuevo." + (e && e.message ? " (" + e.message + ")" : "");
+      err.classList.remove("hidden");
+    });
+});
+$("formLoginCorreo").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var err = $("loginError");
+  err.classList.add("hidden");
+  var correo = $("loginCorreo").value.trim();
+  var clave = $("loginClave").value;
+  if (!correo || !clave) {
+    err.textContent = "Escribe tu correo y tu contraseña.";
+    err.classList.remove("hidden");
+    return;
+  }
+  cliente.auth.signInWithPassword({ email: correo, password: clave })
+    .then(function(r){
+      if (r.error) throw r.error;
+      if (r.data && r.data.session && r.data.session.user) {
+        if (!simaUsuario) aplicarSesion(r.data.session.user);
+      } else {
+        throw new Error("Sin sesión");
+      }
+    })
+    .catch(function(e){
+      err.textContent = (e && e.message === "Invalid login credentials") ? "Correo o contraseña incorrectos." : "No se pudo entrar, revisa tu conexión.";
       err.classList.remove("hidden");
     });
 });
