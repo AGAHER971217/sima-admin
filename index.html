@@ -351,6 +351,10 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
         <div class="fila-flex" style="margin-bottom:10px">
           <label for="selCultivoVelas"><b>Cultivo:</b></label>
           <select class="campo" id="selCultivoVelas"><option value="">El de más reportes</option></select>
+          <label for="colorVelasSube"><b>Color sube:</b></label>
+          <input type="color" id="colorVelasSube" value="#22c55e" title="Color de velas que suben" style="width:44px;height:36px;border:none;background:none;cursor:pointer">
+          <label for="colorVelasBaja"><b>Color baja:</b></label>
+          <input type="color" id="colorVelasBaja" value="#ef4444" title="Color de velas que bajan" style="width:44px;height:36px;border:none;background:none;cursor:pointer">
         </div>
         <div id="graficoVelas"><p class="vacio">Cargando gráfico en vivo…</p></div>
       </div>
@@ -565,7 +569,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.2 híbrido iOS con Análisis · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.3 híbrido iOS con Análisis · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1138,8 +1142,11 @@ function agruparVelas(filas, cultivoId){
     (porCultivo[k] = porCultivo[k] || []).push({ p: p, dia: dia, t: String(f.created_at || "") });
   });
   var mejor = null, mejorN = 0;
-  if (cultivoId != null && cultivoId !== "" && porCultivo[String(cultivoId)]) {
+  if (cultivoId != null && cultivoId !== "") {
+    /* Cultivo elegido: solo sus datos. Si no tiene reportes, vacío
+       (antes caía al cultivo con más reportes y mostraba Limón). */
     mejor = String(cultivoId);
+    if (!porCultivo[mejor] || !porCultivo[mejor].length) return { cultivo: mejor, velas: [] };
   } else {
     Object.keys(porCultivo).forEach(function(k){ if (porCultivo[k].length > mejorN) { mejorN = porCultivo[k].length; mejor = k; } });
   }
@@ -1154,10 +1161,18 @@ function agruparVelas(filas, cultivoId){
   });
   return { cultivo: mejor, velas: velas.slice(-60) };
 }
+function colorVelas(tipo){
+  var id = tipo === "sube" ? "colorVelasSube" : "colorVelasBaja";
+  var def = tipo === "sube" ? "#22c55e" : "#ef4444";
+  var el = $(id);
+  var v = el && el.value ? el.value : null;
+  if (!v) { try { v = localStorage.getItem("simaColorVelas_" + tipo); } catch(e){} }
+  return /^#[0-9a-fA-F]{6}$/.test(v || "") ? v : def;
+}
 function renderVelas(res, nombreCultivo){
   var box = $("graficoVelas");
   if (!box) return;
-  if (!res.velas.length) { box.innerHTML = '<p class="vacio">Todavía no hay reportes con precio para dibujar el gráfico de velas de este cultivo.</p>'; return; }
+  if (!res.velas.length) { box.innerHTML = '<p class="vacio">Sin reportes de ' + esc(nombreCultivo || "este cultivo") + ' todavía: la gráfica queda vacía hasta que haya precios de este cultivo.</p>'; return; }
   var vs = res.velas;
   var lo = Math.min.apply(null, vs.map(function(v){ return v.low; }));
   var hi = Math.max.apply(null, vs.map(function(v){ return v.high; }));
@@ -1175,7 +1190,7 @@ function renderVelas(res, nombreCultivo){
     s += '<text x="' + (ml - 6) + '" y="' + (gy + 4).toFixed(1) + '" fill="#8A94A6" font-size="11" text-anchor="end">' + dinero(gv) + '</text>';
   }
   vs.forEach(function(v, i){
-    var col = (v.close >= v.open) ? "#22C55E" : "#EF4444";
+    var col = (v.close >= v.open) ? colorVelas("sube") : colorVelas("baja");
     var bw = Math.max(4, (Wd - ml - mr) / vs.length * 0.55);
     var x = X(i);
     s += '<line x1="' + x.toFixed(1) + '" y1="' + Y(v.high).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + Y(v.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5"/>';
@@ -1191,7 +1206,7 @@ function pintarVelas(){
   var elegido = sel ? sel.value : "";
   var res = agruparVelas(velasFilas, elegido || null);
   var nombre = null;
-  cultivosCache.forEach(function(c){ if (String(c.id_cultivo) === String(res.cultivo)) nombre = c.nombre || null; });
+  cultivosCache.forEach(function(c){ if (String(c.id_cultivo) === String(res.cultivo)) nombre = (c.nombre || "") + (c.variedad ? " " + c.variedad : ""); });
   renderVelas(res, nombre);
 }
 function cargarVelas(){
@@ -1219,8 +1234,25 @@ function cargarVelas(){
   });
 }
 document.addEventListener("change", function(e){
-  if (e.target && e.target.id === "selCultivoVelas") pintarVelas();
+  if (!e.target) return;
+  if (e.target.id === "selCultivoVelas") pintarVelas();
+  if (e.target.id === "colorVelasSube" || e.target.id === "colorVelasBaja") {
+    try { localStorage.setItem("simaColorVelas_" + (e.target.id === "colorVelasSube" ? "sube" : "baja"), e.target.value); } catch(err){}
+    pintarVelas();
+  }
 });
+document.addEventListener("input", function(e){
+  if (e.target && (e.target.id === "colorVelasSube" || e.target.id === "colorVelasBaja")) pintarVelas();
+});
+(function(){
+  ["sube", "baja"].forEach(function(tipo){
+    try {
+      var v = localStorage.getItem("simaColorVelas_" + tipo);
+      var el = $(tipo === "sube" ? "colorVelasSube" : "colorVelasBaja");
+      if (el && /^#[0-9a-fA-F]{6}$/.test(v || "")) el.value = v;
+    } catch(e){}
+  });
+})();
 
 /* ---------- Verificación ---------- */
 function cargarCola(){
