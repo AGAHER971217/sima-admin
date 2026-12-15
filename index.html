@@ -245,7 +245,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
   .wrap{padding:14px 14px 30px}
   nav.menu{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:28px;padding:8px 6px;overflow:visible;background:rgba(16,25,43,.82);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   nav.menu button{flex:1;min-height:58px;border-radius:20px;font-size:11px;padding:7px 2px}
-  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"]{display:none}
+  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"],nav.menu button[data-sec="analisis"]{display:none}
   nav.menu button[data-sec="panel"]{order:1}
   nav.menu button[data-sec="sug"]{order:2}
   nav.menu button[data-sec="verif"]{order:3;flex:0 0 76px}
@@ -319,6 +319,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     <button type="button" data-sec="usuarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuarios y roles</button>
     <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Puntos</button>
     <button type="button" data-sec="sug"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/></svg>Sugerencias <span class="n" id="navSug">–</span></button>
+    <button type="button" data-sec="analisis"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Análisis</button>
     <button type="button" data-sec="mov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Movimientos</button>
     <div class="sep"></div>
     <button type="button" data-sec="resp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Respaldos / CSV</button>
@@ -445,6 +446,46 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
       </div>
     </section>
 
+
+    <section class="sec" id="sec-analisis">
+      <div class="card simon-card">
+        <div>
+          <h2>Análisis</h2>
+          <p>Patrones que salen de los reportes verificados: qué punto paga mejor, a qué hora se mueve el precio y qué se ve raro. Todo se calcula en tu navegador con los datos reales de la base; si falta volumen, cada bloque lo dice en vez de inventar.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Qué punto paga mejor o peor</h2>
+        <p class="sub"><b>Para qué sirve:</b> saber qué báscula paga sistemáticamente abajo del promedio y en qué cultivo. Es la información que un productor necesita para decidir dónde vender y negociar.</p>
+        <div id="anPuntos"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+      <div class="card">
+        <h2>Horario del mercado</h2>
+        <p class="sub"><b>Para qué sirve:</b> ver a qué hora se mueve el precio y si baja conforme avanza el día. Ayuda a decidir a qué hora conviene llegar a vender y a qué hora capturar reportes.</p>
+        <div id="anHorario"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+      <div class="card">
+        <h2>Precios que se ven raros</h2>
+        <p class="sub"><b>Para qué sirve:</b> marcar reportes muy lejos del promedio de su cultivo y día, para que el verificador los revise primero. Protege la credibilidad del precio publicado contra errores y precios manipulados.</p>
+        <div id="anAnomalias"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+      <div class="card">
+        <h2>Asociaciones entre usuarios</h2>
+        <p class="sub"><b>Para qué sirve:</b> detectar cuentas creadas juntas, reportes simultáneos con precios parecidos y quién verifica a quién. Es información sensible de seguridad: solo se ve en este panel, nunca se publica, y sirve para proteger el sistema, no para señalar productores.</p>
+        <div id="anAsociaciones"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+      <div class="card">
+        <h2>Actividad por persona y rol</h2>
+        <p class="sub"><b>Para qué sirve:</b> saber quién reporta constante, quién dejó de reportar y si la verificación depende de una sola persona. Con eso se cuida a los líderes y se reactivan los que se apagaron.</p>
+        <div id="anActividad"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+      <div class="card">
+        <h2>Precio por mes</h2>
+        <p class="sub"><b>Para qué sirve:</b> ver la temporada de cada cítrico y ayudar a decidir cuándo cosechar o aguantar la fruta. Necesita meses de reportes diarios; mientras tanto este bloque dice cuántos datos hay.</p>
+        <div id="anMeses"><p class="vacio">Cargando análisis…</p></div>
+      </div>
+    </section>
+
     <section class="sec" id="sec-resp">
       <div class="card">
         <h2>Respaldos / CSV</h2>
@@ -520,10 +561,11 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     <h3 id="hojaMasTitulo">Más</h3>
     <button type="button" class="fila" data-mas="usuarios"><span class="ic" style="background:#3B82F6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Usuarios y roles<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="mov"><span class="ic" style="background:#F59E0B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Movimientos<span class="chev">›</span></button>
+    <button type="button" class="fila" data-mas="analisis"><span class="ic" style="background:#8B5CF6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span><span>Análisis</span></button>
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3 híbrido iOS · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.2 híbrido iOS con Análisis · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -765,7 +807,7 @@ function hidratarFotosPanel(raiz){
 }
 
 /* ---------- Navegación con hash y carga por sección ---------- */
-var SECCIONES = ["panel", "verif", "usuarios", "puntos", "sug", "mov", "resp"];
+var SECCIONES = ["panel", "verif", "usuarios", "puntos", "sug", "mov", "analisis", "resp"];
 function irSeccion(nombre, forzar){
   if (SECCIONES.indexOf(nombre) === -1) nombre = "panel";
   seccionActual = nombre;
@@ -773,7 +815,7 @@ function irSeccion(nombre, forzar){
   var botones = document.querySelectorAll("#menu button[data-sec]");
   for (var i = 0; i < botones.length; i++) botones[i].classList.toggle("activo", botones[i].getAttribute("data-sec") === nombre);
   var btnMas = document.getElementById("btnMas");
-  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp");
+  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp" || nombre === "analisis");
   var secs = document.querySelectorAll("main section.sec");
   for (var j = 0; j < secs.length; j++) secs[j].classList.toggle("activo", secs[j].id === "sec-" + nombre);
   if (!simaUsuario || simaRolDB !== "administrador") return;
@@ -786,6 +828,7 @@ function irSeccion(nombre, forzar){
   if (nombre === "puntos") cargarPuntos();
   if (nombre === "sug") cargarSugerencias();
   if (nombre === "mov") cargarMovimientos();
+  if (nombre === "analisis") cargarAnalisis();
   if (nombre === "resp") pintarUltimoRespaldo();
 }
 document.getElementById("menu").addEventListener("click", function(e){
@@ -2015,6 +2058,227 @@ $("movLista").addEventListener("click", function(e){
   ok.onclick = cerrar; no.onclick = cerrar;
   fondo.onclick = function(ev){ if (ev.target === fondo) cerrar(); };
 });
+
+
+/* ---------- Análisis: minería de datos sobre reportes reales ---------- */
+/* Justificación general: el panel ya guarda reportes verificados con
+   precio, cultivo, punto, hora y persona. El análisis convierte esos
+   registros en decisiones: dónde vender, a qué hora, qué revisar primero
+   y qué cuentas se mueven juntas. Sin volumen, cada bloque lo declara. */
+function anPromedio(arr){ return arr.length ? arr.reduce(function(a,b){return a+b;},0)/arr.length : null; }
+function anPct(v){ return (v>=0?"+":"") + v.toFixed(1) + "%"; }
+function cargarAnalisis(){
+  if (!cliente || !simaUsuario) return Promise.resolve();
+  var repQ = cliente.from("reportes_precio")
+    .select("id,folio,id_usuario,id_punto,id_cultivo,variedad,calidad,precio_kg,kilos,fecha_corte,estado,created_at,distancia_m")
+    .order("created_at", { ascending: false }).limit(1000);
+  var verQ = cliente.from("verificaciones")
+    .select("id_reporte,id_verificador,resultado,created_at")
+    .order("created_at", { ascending: false }).limit(1000);
+  var usuQ = cliente.from("usuarios").select("id_usuario,nombre,rol,puntos_sima,created_at").order("nombre")
+    .then(function(r){ if (r.error) return cliente.from("usuarios").select("id_usuario,nombre,rol,puntos_sima").order("nombre"); return r; });
+  return Promise.all([repQ, verQ, usuQ,
+    cliente.from("puntos_captura").select("id_punto,nombre,municipio"),
+    cargarCultivos()
+  ]).then(function(rs){
+    if (rs[0].error) throw rs[0].error;
+    var reps = rs[0].data || [], vers = (rs[1] && rs[1].data) || [], usus = (rs[2] && rs[2].data) || [];
+    var mapP = {}; ((rs[3] && rs[3].data) || []).forEach(function(x){ mapP[x.id_punto] = x; });
+    var mapC = {}; (rs[4] || []).forEach(function(x){ mapC[x.id_cultivo] = x; });
+    var mapU = {}; usus.forEach(function(x){ mapU[x.id_usuario] = x; });
+    function nomP(id){ return (mapP[id] && mapP[id].nombre) || "Punto sin nombre"; }
+    function nomC(id){ var c = mapC[id]; return c ? (c.nombre + (c.variedad ? " · " + c.variedad : "")) : "Cultivo"; }
+    function nomU(id){ return (mapU[id] && mapU[id].nombre) || String(id || "").slice(0,8); }
+    var aprobados = reps.filter(function(r){ return r.estado === "aprobado" && Number(r.precio_kg) > 0; });
+
+    /* Bloque 1: punto vs promedio por cultivo */
+    (function(){
+      var box = $("anPuntos"); if (!box) return;
+      if (aprobados.length < 3) { box.innerHTML = '<p class="vacio">Todavía hay ' + aprobados.length + ' reporte(s) aprobado(s). Este patrón necesita reportes diarios de varios puntos; con el piloto de líderes se llena solo.</p>'; return; }
+      var porCultivo = {}, porPuntoCultivo = {};
+      aprobados.forEach(function(r){
+        (porCultivo[r.id_cultivo] = porCultivo[r.id_cultivo] || []).push(Number(r.precio_kg));
+        var k = r.id_punto + "|" + r.id_cultivo;
+        (porPuntoCultivo[k] = porPuntoCultivo[k] || []).push(Number(r.precio_kg));
+      });
+      var filas = Object.keys(porPuntoCultivo).map(function(k){
+        var partes = k.split("|"), precios = porPuntoCultivo[k];
+        var promCultivo = anPromedio(porCultivo[partes[1]]), promPunto = anPromedio(precios);
+        return { punto: nomP(partes[0]), cultivo: nomC(partes[1]), n: precios.length,
+                 prom: promPunto, dif: promCultivo ? (promPunto/promCultivo - 1) * 100 : 0 };
+      }).sort(function(a,b){ return a.dif - b.dif; });
+      box.innerHTML = '<div class="tabla-scroll"><table><thead><tr><th>Punto</th><th>Cultivo</th><th>Reportes</th><th>Promedio $/kg</th><th>Contra el promedio</th></tr></thead><tbody>' +
+        filas.map(function(f){
+          var tag = f.n < 3 ? '<span class="tag gris">pocos datos</span>'
+            : f.dif <= -5 ? '<span class="tag ambar">' + anPct(f.dif) + '</span>'
+            : f.dif >= 5 ? '<span class="tag verde">' + anPct(f.dif) + '</span>'
+            : '<span class="tag azul">' + anPct(f.dif) + '</span>';
+          return '<tr><td>' + esc(f.punto) + '</td><td>' + esc(f.cultivo) + '</td><td>' + f.n + '</td><td>' + dinero(f.prom) + '</td><td>' + tag + '</td></tr>';
+        }).join("") + '</tbody></table></div>' +
+        '<p class="sub">Con menos de 3 reportes el porcentaje es solo referencia, no conclusión.</p>';
+    })();
+
+    /* Bloque 2: horario del mercado */
+    (function(){
+      var box = $("anHorario"); if (!box) return;
+      if (aprobados.length < 5) { box.innerHTML = '<p class="vacio">Todavía hay ' + aprobados.length + ' reporte(s) aprobado(s). El horario se lee cuando haya reportes de varias horas del día.</p>'; return; }
+      var porHora = {};
+      aprobados.forEach(function(r){
+        var h = new Date(r.created_at).getHours();
+        (porHora[h] = porHora[h] || []).push(Number(r.precio_kg));
+      });
+      var horas = Object.keys(porHora).map(Number).sort(function(a,b){return a-b;});
+      box.innerHTML = '<div class="tabla-scroll"><table><thead><tr><th>Hora de captura</th><th>Reportes</th><th>Precio promedio $/kg</th></tr></thead><tbody>' +
+        horas.map(function(h){
+          return '<tr><td>' + String(h).padStart(2,"0") + ':00</td><td>' + porHora[h].length + '</td><td>' + dinero(anPromedio(porHora[h])) + '</td></tr>';
+        }).join("") + '</tbody></table></div>' +
+        '<p class="sub">Ojo: mezcla cultivos. Cuando haya volumen se separa por cultivo para comparar parejo.</p>';
+    })();
+
+    /* Bloque 3: anomalías para el verificador */
+    (function(){
+      var box = $("anAnomalias"); if (!box) return;
+      var promDia = {};
+      aprobados.forEach(function(r){
+        var k = r.id_cultivo + "|" + r.fecha_corte;
+        (promDia[k] = promDia[k] || []).push(Number(r.precio_kg));
+      });
+      var raros = reps.filter(function(r){ return r.estado === "en_revision" && Number(r.precio_kg) > 0; })
+        .map(function(r){
+          var base = promDia[r.id_cultivo + "|" + r.fecha_corte];
+          var prom = base && base.length >= 2 ? anPromedio(base) : null;
+          return { r: r, prom: prom, dif: prom ? (Number(r.precio_kg)/prom - 1) * 100 : null };
+        })
+        .filter(function(x){ return x.dif !== null && Math.abs(x.dif) > 15; })
+        .sort(function(a,b){ return Math.abs(b.dif) - Math.abs(a.dif); });
+      var lejos = reps.filter(function(r){ return r.estado === "en_revision" && Number(r.distancia_m) > 1000; });
+      var html = "";
+      if (!raros.length && !lejos.length) {
+        html = '<p class="vacio">Nada raro en revisión ahora: ningún precio se sale más de 15% del promedio de su cultivo y día, y ninguno se capturó a más de 1 km del punto.</p>';
+      } else {
+        if (raros.length) html += '<div class="tabla-scroll"><table><thead><tr><th>Folio</th><th>Persona</th><th>Punto</th><th>Cultivo</th><th>Precio $/kg</th><th>Contra promedio</th></tr></thead><tbody>' +
+          raros.map(function(x){
+            return '<tr><td>' + esc(x.r.folio || "") + '</td><td>' + esc(nomU(x.r.id_usuario)) + '</td><td>' + esc(nomP(x.r.id_punto)) + '</td><td>' + esc(nomC(x.r.id_cultivo)) + '</td><td>' + dinero(x.r.precio_kg) + '</td><td><span class="tag ambar">' + anPct(x.dif) + '</span></td></tr>';
+          }).join("") + '</tbody></table></div>';
+        if (lejos.length) html += '<p class="sub">Capturados a más de 1 km del punto: ' +
+          lejos.map(function(r){ return esc(r.folio || "") + " (" + distanciaTexto(r.distancia_m) + ")"; }).join(", ") + '.</p>';
+      }
+      box.innerHTML = html;
+    })();
+
+    /* Bloque 4: asociaciones entre usuarios (solo admin) */
+    (function(){
+      var box = $("anAsociaciones"); if (!box) return;
+      var html = "";
+      /* Cuentas creadas juntas (si la tabla trae fecha) */
+      var conFecha = usus.filter(function(u){ return u.created_at; })
+        .sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
+      var juntas = [];
+      for (var i = 1; i < conFecha.length; i++) {
+        var difMin = (new Date(conFecha[i].created_at) - new Date(conFecha[i-1].created_at)) / 60000;
+        if (difMin >= 0 && difMin <= 30) juntas.push([conFecha[i-1], conFecha[i], Math.round(difMin)]);
+      }
+      html += '<h3>Cuentas creadas casi al mismo tiempo</h3>';
+      html += juntas.length
+        ? '<ul>' + juntas.map(function(j){
+            return '<li>' + esc(j[0].nombre || "Sin nombre") + ' y ' + esc(j[1].nombre || "Sin nombre") +
+              ' — creadas con ' + j[2] + ' min de diferencia (' + fechaCorta(j[1].created_at) + ').</li>';
+          }).join("") + '</ul>'
+        : '<p class="vacio">' + (conFecha.length ? 'Ningún par de cuentas se creó con menos de 30 minutos de diferencia.' : 'La tabla de usuarios no trae fecha de creación visible para este panel; este patrón se activa cuando ese dato esté disponible.') + '</p>';
+      /* Reportes simultáneos con precios parecidos, personas distintas */
+      var simultaneos = [];
+      var ordenados = reps.slice().sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
+      for (var a = 0; a < ordenados.length; a++) {
+        for (var b = a + 1; b < ordenados.length; b++) {
+          var dt = (new Date(ordenados[b].created_at) - new Date(ordenados[a].created_at)) / 60000;
+          if (dt > 10) break;
+          if (ordenados[a].id_usuario === ordenados[b].id_usuario) continue;
+          if (String(ordenados[a].id_cultivo) !== String(ordenados[b].id_cultivo)) continue;
+          var pa = Number(ordenados[a].precio_kg), pb = Number(ordenados[b].precio_kg);
+          if (pa > 0 && pb > 0 && Math.abs(pa/pb - 1) <= 0.02) simultaneos.push([ordenados[a], ordenados[b]]);
+        }
+      }
+      html += '<h3>Reportes casi al mismo tiempo con precio parecido</h3>';
+      html += simultaneos.length
+        ? '<ul>' + simultaneos.slice(0, 20).map(function(par){
+            return '<li>' + esc(nomU(par[0].id_usuario)) + ' (' + esc(par[0].folio || "") + ') y ' +
+              esc(nomU(par[1].id_usuario)) + ' (' + esc(par[1].folio || "") + '), ' + esc(nomC(par[0].id_cultivo)) +
+              ' a ' + dinero(par[0].precio_kg) + ' y ' + dinero(par[1].precio_kg) + '/kg, ' + fechaCorta(par[0].created_at) + '.</li>';
+          }).join("") + '</ul><p class="sub">Puede ser coordinación normal de una zona o precios metidos en red; se revisa, no se acusa.</p>'
+        : '<p class="vacio">Ningún par de personas distintas reportó el mismo cultivo con precio casi igual en menos de 10 minutos.</p>';
+      /* Quién verifica a quién */
+      var repPorId = {}; reps.forEach(function(r){ repPorId[r.id] = r; });
+      var pares = {};
+      vers.forEach(function(v){
+        var rep = repPorId[v.id_reporte];
+        if (!rep) return;
+        var k = v.id_verificador + "|" + rep.id_usuario;
+        var x = pares[k] || (pares[k] = { ver: v.id_verificador, aut: rep.id_usuario, ok: 0, no: 0 });
+        if (v.resultado === "aprobado") x.ok++; else x.no++;
+      });
+      var listaPares = Object.keys(pares).map(function(k){ return pares[k]; })
+        .sort(function(x,y){ return (y.ok+y.no) - (x.ok+x.no); }).slice(0, 15);
+      html += '<h3>Quién verifica a quién</h3>';
+      html += listaPares.length
+        ? '<div class="tabla-scroll"><table><thead><tr><th>Verifica</th><th>Reportes de</th><th>Aprobados</th><th>Rechazados</th></tr></thead><tbody>' +
+          listaPares.map(function(x){
+            return '<tr><td>' + esc(nomU(x.ver)) + '</td><td>' + esc(nomU(x.aut)) + '</td><td>' + x.ok + '</td><td>' + x.no + '</td></tr>';
+          }).join("") + '</tbody></table></div>'
+        : '<p class="vacio">Todavía no hay verificaciones registradas para cruzar.</p>';
+      box.innerHTML = html;
+    })();
+
+    /* Bloque 5: actividad por persona y rol */
+    (function(){
+      var box = $("anActividad"); if (!box) return;
+      var act = {};
+      reps.forEach(function(r){
+        var x = act[r.id_usuario] || (act[r.id_usuario] = { total: 0, ok: 0, ultimo: null });
+        x.total++; if (r.estado === "aprobado") x.ok++;
+        if (!x.ultimo || r.created_at > x.ultimo) x.ultimo = r.created_at;
+      });
+      var porRol = {};
+      usus.forEach(function(u){ porRol[u.rol] = (porRol[u.rol] || 0) + 1; });
+      var resumenRol = Object.keys(porRol).map(function(r){ return (ROL_TEXTO[r] || r) + ": " + porRol[r]; }).join(" · ");
+      var filas = usus.map(function(u){
+        var x = act[u.id_usuario] || { total: 0, ok: 0, ultimo: null };
+        return { u: u, x: x };
+      }).sort(function(a,b){ return b.x.total - a.x.total; });
+      box.innerHTML = '<p class="sub">' + esc(resumenRol) + '</p>' +
+        '<div class="tabla-scroll"><table><thead><tr><th>Persona</th><th>Rol</th><th>Reportes</th><th>Aprobados</th><th>Último reporte</th></tr></thead><tbody>' +
+        filas.map(function(f){
+          return '<tr><td>' + esc(f.u.nombre || "Sin nombre") + '</td><td>' + esc(ROL_TEXTO[f.u.rol] || f.u.rol || "") +
+            '</td><td>' + f.x.total + '</td><td>' + f.x.ok + '</td><td>' + (f.x.ultimo ? haceTexto(f.x.ultimo) : "nunca") + '</td></tr>';
+        }).join("") + '</tbody></table></div>';
+    })();
+
+    /* Bloque 6: precio por mes */
+    (function(){
+      var box = $("anMeses"); if (!box) return;
+      var meses = {};
+      aprobados.forEach(function(r){
+        var k = String(r.fecha_corte || r.created_at || "").slice(0, 7) + "|" + r.id_cultivo;
+        (meses[k] = meses[k] || []).push(Number(r.precio_kg));
+      });
+      var claves = Object.keys(meses).sort();
+      if (claves.length < 2) {
+        box.innerHTML = '<p class="vacio">Hay ' + aprobados.length + ' reporte(s) aprobado(s) en ' +
+          (claves.length ? 'un solo mes' : 'ningún mes todavía') +
+          '. La temporada se lee con meses de reportes diarios del piloto; este bloque se llena solo.</p>';
+        return;
+      }
+      box.innerHTML = '<div class="tabla-scroll"><table><thead><tr><th>Mes</th><th>Cultivo</th><th>Reportes</th><th>Promedio $/kg</th></tr></thead><tbody>' +
+        claves.map(function(k){
+          var partes = k.split("|");
+          return '<tr><td>' + esc(partes[0]) + '</td><td>' + esc(nomC(partes[1])) + '</td><td>' + meses[k].length + '</td><td>' + dinero(anPromedio(meses[k])) + '</td></tr>';
+        }).join("") + '</tbody></table></div>';
+    })();
+  }).catch(function(e){
+    ["anPuntos","anHorario","anAnomalias","anAsociaciones","anActividad","anMeses"].forEach(function(id){
+      var el = $(id); if (el) el.innerHTML = '<p class="vacio">No se pudo cargar el análisis. Revisa tu conexión e inténtalo de nuevo.</p>';
+    });
+  });
+}
 
 /* ---------- Respaldos / CSV con rango y ZIP ---------- */
 function rangoFechas(){
