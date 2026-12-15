@@ -187,6 +187,83 @@ input.campo,select.campo{background:var(--inner);color:var(--text);border:1px so
 .pie-logos{background:#f7f7f2;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;margin:0 auto 8px;max-width:760px}
 .pie-logos img{height:44px;width:auto;display:block}
 @media (max-width:760px){.simon-card img{height:76px}.brand .logo-sima{height:38px}.pie-logos{gap:20px}.pie-logos img{height:34px}}
+
+/* ===== Opción C híbrido iOS (15 dic 2026): oscuro premium, directo a lo que vas ===== */
+:root{--bg:#070D1A;--card:rgba(24,34,54,.72);--inner:rgba(13,22,40,.66);--border:rgba(255,255,255,.10);--blur:18px;--sat:160%}
+body{background:radial-gradient(1100px 520px at 85% -10%,rgba(34,197,94,.13),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(59,130,246,.12),transparent 55%),var(--bg);font-size:16px}
+.topbar{background:rgba(9,15,28,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand h1{font-size:22px;letter-spacing:-.02em}
+.btn{border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+.btn:active{transform:scale(.97)}
+.btn.primary,.btn.aprobar{background:linear-gradient(180deg,#2BD96B,#16A34A);border-color:transparent;box-shadow:0 8px 20px rgba(34,197,94,.28)}
+.btn.rechazar,.btn.danger{border-radius:999px}
+.chip{border-radius:999px;background:rgba(255,255,255,.06)}
+nav.menu{border-radius:24px;padding:12px;background:rgba(18,28,47,.66);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+nav.menu button{border-radius:14px;padding:12px 14px;font-size:15px}
+nav.menu button.activo{background:rgba(34,197,94,.16);color:#fff;box-shadow:none}
+nav.menu button .n{border-radius:999px;background:rgba(255,255,255,.10);border:0}
+.card{border-radius:24px;padding:20px;background:var(--card);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.card h2{font-size:28px;letter-spacing:-.02em}
+.card h3{font-size:19px;letter-spacing:-.01em}
+.kpi{border-radius:22px;padding:18px;background:var(--card);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.kpi .v{font-size:40px;letter-spacing:-.03em}
+.rep{border-radius:22px;padding:18px;background:rgba(255,255,255,.045)}
+.rep .prod{font-size:21px}
+.rep .precio{font-size:36px;letter-spacing:-.03em}
+.rep .acc .btn.aprobar,.rep .acc .btn.rechazar{flex:1;min-height:56px;font-size:17px;font-weight:800}
+.foto-mini{border-radius:16px}
+.mini-mapa{border-radius:16px}
+#mapaPuntos{border-radius:20px}
+input.campo,select.campo,select.rol{border-radius:999px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);padding:11px 16px}
+table{font-size:15px}
+th{letter-spacing:.04em}
+td{border-bottom:1px solid rgba(255,255,255,.07)}
+.tag{border-radius:999px;padding:3px 10px}
+.aviso{border-radius:18px}
+.barra{border-radius:999px;height:14px}
+.barra>div{border-radius:999px}
+.login-card{border-radius:28px}
+.login-card input{border-radius:14px}
+.login-card .btn{border-radius:999px;min-height:52px}
+.toast{border-radius:18px;background:rgba(24,34,54,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.modal{border-radius:26px;background:rgba(22,32,52,.96)}
+.barra-lote{border-radius:999px;position:sticky;bottom:18px;z-index:40;background:rgba(18,28,47,.92);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 16px 36px rgba(0,0,0,.45);padding:10px 16px}
+.pie-logos{border-radius:20px}
+/* Hoja Más (solo teléfono) */
+#btnMas{display:none}
+.hoja-fondo{position:fixed;inset:0;background:rgba(3,7,17,.6);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.hoja-fondo.abierta{display:flex}
+.hoja{width:100%;max-width:560px;background:rgba(22,32,52,.97);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-radius:28px 28px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 44px rgba(0,0,0,.5);animation:hojaSube .28s ease}
+@keyframes hojaSube{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+.hoja .asa{width:44px;height:5px;border-radius:999px;background:rgba(255,255,255,.28);margin:4px auto 14px}
+.hoja h3{font-size:21px;margin:0 2px 12px;letter-spacing:-.01em}
+.hoja .fila{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:0;color:var(--text);border-radius:18px;padding:16px;font-size:17px;font-weight:700;margin-bottom:10px;min-height:60px}
+.hoja .fila .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.hoja .fila .chev{margin-left:auto;color:var(--dim);font-size:20px}
+@media (max-width:760px){
+  body{padding-bottom:104px}
+  .wrap{padding:14px 14px 30px}
+  nav.menu{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:28px;padding:8px 6px;overflow:visible;background:rgba(16,25,43,.82);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  nav.menu button{flex:1;min-height:58px;border-radius:20px;font-size:11px;padding:7px 2px}
+  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"]{display:none}
+  nav.menu button[data-sec="panel"]{order:1}
+  nav.menu button[data-sec="sug"]{order:2}
+  nav.menu button[data-sec="verif"]{order:3;flex:0 0 76px}
+  nav.menu button[data-sec="puntos"]{order:4}
+  #btnMas{display:flex;order:5}
+  nav.menu button[data-sec="verif"] svg{width:26px;height:26px;background:linear-gradient(180deg,#2BD96B,#16A34A);color:#fff;border-radius:50%;padding:13px;box-sizing:content-box;transform:translateY(-22px);box-shadow:0 12px 26px rgba(34,197,94,.45);border:4px solid rgba(16,25,43,.95)}
+  nav.menu button[data-sec="verif"]{font-size:11px;font-weight:800;color:var(--text)}
+  nav.menu button[data-sec="verif"] .n{position:absolute;margin:-52px 0 0 34px;background:#EF4444;color:#fff;border:0;font-weight:800}
+  nav.menu button{position:relative}
+  nav.menu button.activo{background:rgba(34,197,94,.16)}
+  .barra-lote{bottom:104px}
+  #toasts{bottom:112px}
+  .modal-fondo{align-items:flex-end;padding:0}
+  .modal{border-radius:28px 28px 0 0;max-width:none;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
+  .modal::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:rgba(255,255,255,.28);margin:0 auto 14px}
+  .card h2{font-size:26px}
+  .rep .precio{font-size:34px}
+}
 </style>
 </head>
 <body>
@@ -238,13 +315,14 @@ input.campo,select.campo{background:var(--inner);color:var(--text);border:1px so
   <nav class="menu glass" id="menu">
     <div class="lbl">Consola</div>
     <button type="button" data-sec="panel" class="activo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel general</button>
-    <button type="button" data-sec="verif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verificación <span class="n" id="navVerif">–</span></button>
+    <button type="button" data-sec="verif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verificar <span class="n" id="navVerif">–</span></button>
     <button type="button" data-sec="usuarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuarios y roles</button>
     <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Puntos</button>
     <button type="button" data-sec="sug"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/></svg>Sugerencias <span class="n" id="navSug">–</span></button>
     <button type="button" data-sec="mov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Movimientos</button>
     <div class="sep"></div>
     <button type="button" data-sec="resp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Respaldos / CSV</button>
+    <button type="button" id="btnMas" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
   </nav>
 
   <main>
@@ -435,7 +513,17 @@ input.campo,select.campo{background:var(--inner);color:var(--text);border:1px so
     </div>
   </div>
 </div>
-<footer>Panel Admin SIMA v2 · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+
+<div class="hoja-fondo" id="hojaMasFondo" role="dialog" aria-modal="true" aria-labelledby="hojaMasTitulo">
+  <div class="hoja">
+    <div class="asa"></div>
+    <h3 id="hojaMasTitulo">Más</h3>
+    <button type="button" class="fila" data-mas="usuarios"><span class="ic" style="background:#3B82F6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Usuarios y roles<span class="chev">›</span></button>
+    <button type="button" class="fila" data-mas="mov"><span class="ic" style="background:#F59E0B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Movimientos<span class="chev">›</span></button>
+    <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
+  </div>
+</div>
+<footer>Panel Admin SIMA v3 híbrido iOS · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -607,6 +695,8 @@ function irSeccion(nombre, forzar){
   if (location.hash !== "#" + nombre) history.replaceState(null, "", "#" + nombre);
   var botones = document.querySelectorAll("#menu button[data-sec]");
   for (var i = 0; i < botones.length; i++) botones[i].classList.toggle("activo", botones[i].getAttribute("data-sec") === nombre);
+  var btnMas = document.getElementById("btnMas");
+  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp");
   var secs = document.querySelectorAll("main section.sec");
   for (var j = 0; j < secs.length; j++) secs[j].classList.toggle("activo", secs[j].id === "sec-" + nombre);
   if (!simaUsuario || simaRolDB !== "administrador") return;
@@ -629,6 +719,22 @@ document.addEventListener("click", function(e){
   var b = e.target.closest("[data-ir]");
   if (b) irSeccion(b.getAttribute("data-ir"));
 });
+
+/* ---------- Hoja Más (teléfono): Usuarios, Movimientos, Respaldos ---------- */
+(function(){
+  var fondo = document.getElementById("hojaMasFondo");
+  var btn = document.getElementById("btnMas");
+  if (!fondo || !btn) return;
+  btn.addEventListener("click", function(){ fondo.classList.add("abierta"); });
+  fondo.addEventListener("click", function(e){
+    if (e.target === fondo) { fondo.classList.remove("abierta"); return; }
+    var f = e.target.closest("[data-mas]");
+    if (f) { fondo.classList.remove("abierta"); irSeccion(f.getAttribute("data-mas")); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") fondo.classList.remove("abierta");
+  });
+})();
 window.addEventListener("hashchange", function(){
   irSeccion(String(location.hash || "").replace("#", "") || "panel");
 });
