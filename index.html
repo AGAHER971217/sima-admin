@@ -542,6 +542,78 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
    ========================================================================== */
 var SIMA_SUPABASE_URL = "https://etmxcsesrkmaqeqoarcs.supabase.co";
 var SIMA_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0bXhjc2VzcmttYXFlcW9hcmNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDE1OTksImV4cCI6MjExMTQxNzU5OX0.iL_M2NOafDbXBS2aOpi2kWl5ykJvTQlQktLIYWI8XE8";
+
+/* Panel v3.1: lectura firmada de fotos R2 (bucket privado sima-fotos) */
+/* fotos-r2-cliente.js — módulo a injertar en app y panel cuando R2 esté activo.
+   Interruptor: SIMA_FOTOS_R2 = false → todo sigue como hoy (Supabase Storage).
+   Con true: subida firmada a R2 y foto_url guarda "r2://sima-fotos/<clave>".
+   Fotos viejas (URL pública Supabase) se siguen mostrando tal cual: conviven.
+   Si R2 falla por lo que sea, se cae a Supabase: ningún reporte se pierde. */
+var SIMA_FOTOS_R2 = true; // v1.9.62: secretos pegados 15 dic; si R2 falla, cae a Supabase
+
+function esFotoR2(fotoUrl) { return typeof fotoUrl === "string" && fotoUrl.indexOf("r2://") === 0; }
+function claveDeFotoR2(fotoUrl) { return esFotoR2(fotoUrl) ? fotoUrl.replace(/^r2:\/\/[^/]+\//, "") : null; }
+
+/* Pide a la Edge Function fotos-r2 una URL firmada. cliente = supabase-js ya creado. */
+function pedirFirmaR2(cliente, accion, clave) {
+  return cliente.auth.getSession().then(function (s) {
+    var token = s && s.data && s.data.session && s.data.session.access_token;
+    if (!token) throw new Error("sin_sesion");
+    return fetch(window.SIMA_SUPABASE_URL + "/functions/v1/fotos-r2", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token,
+        "apikey": window.SIMA_SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ accion: accion, clave: clave })
+    });
+  }).then(function (r) {
+    if (!r.ok) throw new Error("fotos-r2 " + r.status);
+    return r.json();
+  });
+}
+
+/* Sube el blob a R2 y devuelve el valor a guardar en foto_url.
+   carpeta: "reportes" | "sugerencias". nombre: "tmp-<uuid>.jpg". */
+function subirFotoR2(cliente, blob, carpeta, nombre) {
+  var clave = carpeta + "/" + nombre;
+  return pedirFirmaR2(cliente, "firmar-subida", clave).then(function (f) {
+    return fetch(f.url, { method: "PUT", body: blob, headers: { "Content-Type": blob.type || "image/jpeg" } });
+  }).then(function (r) {
+    if (!r.ok) throw new Error("PUT R2 " + r.status);
+    return "r2://sima-fotos/" + clave;
+  });
+}
+
+/* Para mostrar: si es r2:// pide URL firmada de lectura (1 h, con caché);
+   si es URL vieja de Supabase la devuelve tal cual. */
+var _cacheFirmaR2 = {};
+function resolverFotoUrl(cliente, fotoUrl) {
+  if (!esFotoR2(fotoUrl)) return Promise.resolve(fotoUrl);
+  var clave = claveDeFotoR2(fotoUrl);
+  var c = _cacheFirmaR2[clave];
+  if (c && c.hasta > Date.now()) return Promise.resolve(c.url);
+  return pedirFirmaR2(cliente, "firmar-lectura", clave).then(function (f) {
+    _cacheFirmaR2[clave] = { url: f.url, hasta: Date.now() + (f.expiraEnSegundos - 60) * 1000 };
+    return f.url;
+  });
+}
+
+/* Pinta <img> resolviendo la firma cuando haga falta. Uso en panel/app:
+   <img data-foto-r2="VALOR foto_url"> y tras pintar llamar hidratarFotosR2(cliente).
+   Sin R2 activo, las fotos viejas ya traen src directo y esto no hace nada. */
+function hidratarFotosR2(cliente, raiz) {
+  var imgs = (raiz || document).querySelectorAll("img[data-foto-r2]");
+  imgs.forEach(function (img) {
+    var valor = img.getAttribute("data-foto-r2");
+    if (!esFotoR2(valor) || img.getAttribute("src")) return;
+    resolverFotoUrl(cliente, valor).then(function (url) { img.src = url; })
+      .catch(function () { img.alt = "Foto no disponible"; });
+  });
+}
+
+window.SIMA_FOTOS_R2=SIMA_FOTOS_R2;window.esFotoR2=esFotoR2;window.subirFotoR2=subirFotoR2;window.resolverFotoUrl=resolverFotoUrl;window.hidratarFotosR2=hidratarFotosR2;
 var ADMIN_REDIRECT = "https://admin.simainfocitricos.com/";
 var ROLES_VALIDOS = ["administrador", "verificador", "reportero", "lector"];
 var ROL_TEXTO = { administrador: "Administrador", verificador: "Verificador", reportero: "Reportero", lector: "Lector" };
@@ -684,7 +756,12 @@ function miniMapaHTML(lat, lng, titulo){
 }
 function fotoMiniHTML(url, alt){
   if (!url) return '<div class="foto-mini" style="display:flex;align-items:center;justify-content:center;color:var(--dim);background:var(--inner)">Sin foto</div>';
+  if (window.esFotoR2 && window.esFotoR2(url))
+    return '<img class="foto-mini" loading="lazy" alt="' + esc(alt || "Foto") + '" data-foto-r2="' + esc(url) + '">';
   return '<a href="' + esc(url) + '" target="_blank" rel="noopener"><img class="foto-mini" loading="lazy" alt="' + esc(alt || "Foto") + '" src="' + esc(url) + '"></a>';
+}
+function hidratarFotosPanel(raiz){
+  if (window.hidratarFotosR2 && cliente) window.hidratarFotosR2(cliente, raiz || document);
 }
 
 /* ---------- Navegación con hash y carga por sección ---------- */
@@ -1208,6 +1285,7 @@ function renderCola(filas){
       '<button class="btn small ghost" type="button" data-motivo-cancelar="' + esc(f.id) + '">Cancelar</button>' +
       '</div></div></div></div>';
   }).join("");
+  hidratarFotosPanel(box);
 }
 $("verifLista").addEventListener("click", function(e){
   var tarjeta = e.target.closest("[data-rep]");
@@ -1698,6 +1776,7 @@ function renderSugerencias(){
       (s.observaciones ? '<br>Nota: ' + esc(s.observaciones) : '') + '</div>' +
       '<div class="acc">' + acc + '</div></div></div></div>';
   }).join("");
+  hidratarFotosPanel(box);
   pintarBarraLote();
 }
 $("sugLista").addEventListener("change", function(e){
@@ -1922,8 +2001,11 @@ $("movLista").addEventListener("click", function(e){
     (v ? "<br>Verificación: <b>" + esc(v.resultado === "aprobado" ? "Aprobado" : "Rechazado") + "</b> · " + fechaCorta(v.created_at) +
       (v.observaciones ? " · «" + esc(v.observaciones) + "»" : "") : "");
   $("modalExtra").innerHTML = f.foto_url
-    ? '<img class="foto-grande" style="margin-top:14px" alt="Foto del reporte ' + esc(f.folio || "") + '" src="' + esc(f.foto_url) + '">'
+    ? ((window.esFotoR2 && window.esFotoR2(f.foto_url))
+      ? '<img class="foto-grande" style="margin-top:14px" alt="Foto del reporte ' + esc(f.folio || "") + '" data-foto-r2="' + esc(f.foto_url) + '">'
+      : '<img class="foto-grande" style="margin-top:14px" alt="Foto del reporte ' + esc(f.folio || "") + '" src="' + esc(f.foto_url) + '">')
     : '<p class="sub" style="margin-top:14px">Este reporte no tiene foto.</p>';
+  hidratarFotosPanel($("modalExtra"));
   var ok = $("modalOk"), no = $("modalCancelar");
   ok.textContent = "Cerrar";
   ok.className = "btn primary";
