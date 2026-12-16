@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" id="metaColorScheme" content="dark">
+<script>(function(){var t="oscuro";try{t=localStorage.getItem("simaAdminTema")||"oscuro";}catch(e){}if(t!=="claro"&&t!=="verde")t="oscuro";document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("metaColorScheme");if(m)m.setAttribute("content",t==="claro"?"light":"dark");})();</script>
 <title>Panel Admin SIMA · admin.simainfocitricos.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,6 +217,13 @@ nav.menu button .n{border-radius:999px;background:rgba(255,255,255,.10);border:0
 .mini-mapa{border-radius:16px}
 #mapaPuntos,#mapaHoy{border-radius:20px}
 input.campo,select.campo,select.rol{border-radius:999px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);padding:11px 16px}
+/* Menú desplegable nativo en oscuro: sin esto Chrome pinta fondo blanco
+   y las opciones (texto claro) se ven lavadas, como deshabilitadas. */
+:root{color-scheme:dark}
+select{color-scheme:dark}
+select option,select optgroup{background:#131C2E;color:#E5E7EB}
+select option:checked{background:#1D4ED8;color:#fff}
+select option:disabled{color:#64748B}
 table{font-size:15px}
 th{letter-spacing:.04em}
 td{border-bottom:1px solid rgba(255,255,255,.07)}
@@ -264,6 +273,55 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
   .card h2{font-size:26px}
   .rep .precio{font-size:34px}
 }
+
+/* ===== v3.4.2 Temas Claro / Oscuro / Verde (15 dic 2026) ===== */
+html[data-theme="oscuro"]{color-scheme:dark;--surface-solid:#162034;--topbar:rgba(9,15,28,.78);--accent-soft:rgba(34,197,94,.16);--shadow:0 16px 36px rgba(0,0,0,.32)}
+html[data-theme="verde"]{color-scheme:dark;--bg:#06180F;--card:rgba(15,42,29,.78);--inner:rgba(7,30,20,.72);--border:rgba(167,243,208,.17);--text:#ECFDF5;--muted:#ABC9B8;--dim:#84A893;--olivo:#22C55E;--verde:#22C55E;--naranja:#FBBF24;--ambar:#FBBF24;--rojo:#F87171;--azul:#6EE7B7;--surface-solid:#0E2E20;--topbar:rgba(6,24,15,.80);--accent-soft:rgba(34,197,94,.20);--shadow:0 16px 36px rgba(0,0,0,.38)}
+html[data-theme="claro"]{color-scheme:light;--bg:#EEF3F8;--card:rgba(255,255,255,.90);--inner:#E7EEF5;--border:#C3D2E2;--text:#132238;--muted:#3F546E;--dim:#54687F;--olivo:#15803D;--verde:#15803D;--naranja:#B45309;--ambar:#B45309;--rojo:#DC2626;--azul:#1D4ED8;--surface-solid:#FFFFFF;--topbar:rgba(248,250,252,.86);--accent-soft:rgba(21,128,61,.13);--shadow:0 14px 30px rgba(19,34,56,.13)}
+html[data-theme="verde"] body{background:radial-gradient(1100px 520px at 85% -10%,rgba(34,197,94,.20),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(163,230,53,.10),transparent 55%),var(--bg)}
+html[data-theme="claro"] body{background:radial-gradient(1100px 520px at 85% -10%,rgba(34,197,94,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(59,130,246,.12),transparent 55%),var(--bg)}
+.topbar{background:var(--topbar);border-bottom-color:var(--border)}
+nav.menu{background:var(--card);border-color:var(--border)}
+nav.menu button.activo{background:var(--accent-soft);color:var(--text)}
+nav.menu button .n{background:var(--inner);color:var(--text)}
+.card,.kpi{box-shadow:var(--shadow)}
+.btn{background:var(--inner);border-color:var(--border);color:var(--text)}
+.btn.primary,.btn.aprobar{background:linear-gradient(180deg,#22C55E,#15803D);border-color:transparent;color:#fff}
+.chip{background:var(--inner);border-color:var(--border);color:var(--muted)}
+input.campo,select.campo,select.rol,.login-card input{background:var(--inner);border-color:var(--border);color:var(--text)}
+input::placeholder{color:var(--dim)}
+.rep{background:var(--inner)}
+td{border-bottom-color:var(--border)}
+.toast,.modal,.hoja,.barra-lote{background:var(--surface-solid);color:var(--text);border-color:var(--border)}
+.hoja .fila{background:var(--inner);color:var(--text)}
+.hoja .asa,.modal::before{background:var(--dim)}
+.tema-control{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+select.tema-select{min-height:44px;border-radius:999px;padding:9px 34px 9px 14px;font-size:14px;font-weight:700}
+/* Selectores nativos: menú desplegable legible en cada tema */
+html[data-theme="oscuro"] select{color-scheme:dark}
+html[data-theme="oscuro"] select option,html[data-theme="oscuro"] select optgroup{background:#131C2E;color:#E5E7EB}
+html[data-theme="verde"] select{color-scheme:dark}
+html[data-theme="verde"] select option,html[data-theme="verde"] select optgroup{background:#0C2B1E;color:#ECFDF5}
+html[data-theme="claro"] select{color-scheme:light}
+html[data-theme="claro"] select option,html[data-theme="claro"] select optgroup{background:#FFFFFF;color:#132238}
+select option:checked{background:#1D4ED8;color:#fff}
+html[data-theme="claro"] select option:disabled{color:#7C8DA1}
+html[data-theme="verde"] select option:disabled{color:#84A893}
+/* Acentos legibles sobre fondo claro */
+html[data-theme="claro"] .kpi .v.olivo,html[data-theme="claro"] .rep .precio,html[data-theme="claro"] .tag.verde{color:#15803D}
+html[data-theme="claro"] .kpi .v.naranja,html[data-theme="claro"] .kpi .v.ambar,html[data-theme="claro"] .tag.ambar,html[data-theme="claro"] .marca-raro{color:#B45309}
+html[data-theme="claro"] .kpi .v.rojo,html[data-theme="claro"] .tag.rojo{color:#B91C1C}
+html[data-theme="claro"] .tag.azul{color:#1D4ED8}
+html[data-theme="claro"] .btn.rechazar,html[data-theme="claro"] .btn.danger{color:#B91C1C;border-color:rgba(220,38,38,.45)}
+html[data-theme="claro"] #loginError{color:#B91C1C!important}
+html[data-theme="claro"] .glass{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.72));border-color:rgba(19,34,56,.12);box-shadow:var(--shadow)}
+html[data-theme="claro"] .glass::after{background:linear-gradient(115deg,rgba(255,255,255,.5),rgba(255,255,255,0) 32%)}
+html[data-theme="verde"] .glass{background:linear-gradient(135deg,rgba(167,243,208,.10),rgba(167,243,208,.03));border-color:rgba(167,243,208,.20)}
+@media (max-width:760px){
+  nav.menu{background:var(--surface-solid)}
+  nav.menu button[data-sec="verif"] svg{border-color:var(--surface-solid)}
+  .tema-control span{display:none}
+}
 </style>
 </head>
 <body>
@@ -277,6 +335,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     </div>
   </div>
   <div class="spacer"></div>
+  <label class="tema-control"><span>Tema</span><select class="campo tema-select" id="selTema" aria-label="Tema del panel"><option value="claro">Claro</option><option value="oscuro">Oscuro</option><option value="verde">Verde</option></select></label>
   <span class="chip" id="chipSesion">Sin sesión</span>
   <button class="btn ghost hidden" id="btnActualizar" type="button">Actualizar datos</button>
   <button class="btn hidden" id="btnSalir" type="button">Cerrar sesión</button>
@@ -593,7 +652,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.4 híbrido iOS con Análisis, alertas, mapa de hoy y turnos · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.4.2 híbrido iOS con Análisis, alertas, mapa de hoy, turnos y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1356,8 +1415,8 @@ function renderVelas(res, nombreCultivo){
   for (k = 0; k <= pasos; k++){
     var gv = lo + (hi - lo) * k / pasos;
     var gy = Y(gv);
-    s += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (Wd - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#22304A" stroke-width="1"/>';
-    s += '<text x="' + (ml - 6) + '" y="' + (gy + 4).toFixed(1) + '" fill="#8A94A6" font-size="11" text-anchor="end">' + dinero(gv) + '</text>';
+    s += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (Wd - mr) + '" y2="' + gy.toFixed(1) + '" style="stroke:var(--border)" stroke-width="1"/>';
+    s += '<text x="' + (ml - 6) + '" y="' + (gy + 4).toFixed(1) + '" style="fill:var(--muted)" font-size="11" text-anchor="end">' + dinero(gv) + '</text>';
   }
   vs.forEach(function(v, i){
     var col = (v.close >= v.open) ? colorVelas("sube") : colorVelas("baja");
@@ -1365,7 +1424,7 @@ function renderVelas(res, nombreCultivo){
     var x = X(i);
     s += '<line x1="' + x.toFixed(1) + '" y1="' + Y(v.high).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + Y(v.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5"/>';
     s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(Math.max(v.open, v.close)).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(Y(v.open) - Y(v.close))).toFixed(1) + '" fill="' + col + '"/>';
-    if (vs.length <= 31 || i % 2 === 0) s += '<text x="' + x.toFixed(1) + '" y="' + (Ht - 6) + '" fill="#8A94A6" font-size="11" text-anchor="middle">' + esc(v.dia.slice(5)) + '</text>';
+    if (vs.length <= 31 || i % 2 === 0) s += '<text x="' + x.toFixed(1) + '" y="' + (Ht - 6) + '" style="fill:var(--muted)" font-size="11" text-anchor="middle">' + esc(v.dia.slice(5)) + '</text>';
   });
   s += '</svg>';
   var last = vs[vs.length - 1];
@@ -1422,6 +1481,26 @@ document.addEventListener("input", function(e){
       if (el && /^#[0-9a-fA-F]{6}$/.test(v || "")) el.value = v;
     } catch(e){}
   });
+})();
+
+
+/* ---------- v3.4.2 Tema Claro / Oscuro / Verde ---------- */
+function aplicarTema(tema, guardar){
+  if (tema !== "claro" && tema !== "verde") tema = "oscuro";
+  document.documentElement.setAttribute("data-theme", tema);
+  var meta = document.getElementById("metaColorScheme");
+  if (meta) meta.setAttribute("content", tema === "claro" ? "light" : "dark");
+  var sel = document.getElementById("selTema");
+  if (sel) sel.value = tema;
+  if (guardar) { try { localStorage.setItem("simaAdminTema", tema); } catch(e){} }
+  return tema;
+}
+(function(){
+  var guardado = null;
+  try { guardado = localStorage.getItem("simaAdminTema"); } catch(e){}
+  aplicarTema(guardado || document.documentElement.getAttribute("data-theme") || "oscuro", false);
+  var sel = document.getElementById("selTema");
+  if (sel) sel.addEventListener("change", function(){ aplicarTema(sel.value, true); });
 })();
 
 /* ---------- Verificación ---------- */
