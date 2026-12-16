@@ -402,6 +402,13 @@ html[data-theme="verde"] .glass{background:linear-gradient(135deg,rgba(167,243,2
       <div class="card">
         <h2>Alertas</h2>
         <p class="sub">Reporte nuevo, precio raro y usuario nuevo. Se actualiza solo cada minuto; también puedes pedir permiso para avisos del navegador.</p>
+        <div class="fila-flex" style="margin-bottom:10px" aria-label="Configuración de alertas">
+          <label><input type="checkbox" id="cfgAlertaRevision" checked> En revisión</label>
+          <label><input type="checkbox" id="cfgAlertaRaros" checked> Precios raros</label>
+          <label><input type="checkbox" id="cfgAlertaUsuarios" checked> Usuarios nuevos</label>
+          <label>Umbral raro <input class="campo" type="number" id="cfgUmbralRaro" min="5" max="50" step="1" value="15" style="width:72px"> %</label>
+          <label>Avisar desde <input class="campo" type="number" id="cfgMinRevision" min="1" max="100" step="1" value="1" style="width:72px"> en revisión</label>
+        </div>
         <div id="alertasPanel"><p class="vacio">Cargando alertas en vivo…</p></div>
         <div class="fila-flex" style="margin-top:10px"><button class="btn small" type="button" id="btnAvisosNavegador">Activar avisos del navegador</button></div>
       </div>
@@ -418,13 +425,25 @@ html[data-theme="verde"] .glass{background:linear-gradient(135deg,rgba(167,243,2
         <div class="fila-flex" style="margin-top:10px"><button class="btn small primary" type="button" id="btnCopiarWhatsapp">Copiar texto</button><button class="btn small" type="button" id="btnCompartirWhatsapp">Compartir por WhatsApp</button></div>
       </div>
       <div class="card">
+        <h2>Reporte semanal para Fomento Agropecuario</h2>
+        <p class="sub">Últimos 7 días, solo promedios municipales con 3 o más reportes aprobados por día y cultivo. Nunca montos por punto ni datos de productores.</p>
+        <div id="reporteSemanal"><p class="vacio">Pulsa «Generar reporte» para leer los últimos 7 días.</p></div>
+        <div class="fila-flex" style="margin-top:10px"><button class="btn small primary" type="button" id="btnReporteSemanal">Generar reporte</button><button class="btn small" type="button" id="btnCopiarSemanal">Copiar</button><button class="btn small" type="button" id="btnDescargarSemanal">Descargar .txt</button></div>
+      </div>
+      <div class="card">
+        <h2>Diagnóstico de fotos (R2)</h2>
+        <p class="sub">Cuenta cuántas fotos de hoy están en R2 y cuántas en Supabase, y prueba si el firmador de R2 responde con tu sesión. No muestra ninguna llave.</p>
+        <div id="diagR2"><p class="vacio">Sin diagnóstico todavía.</p></div>
+        <div class="fila-flex" style="margin-top:10px"><button class="btn small" type="button" id="btnDiagR2">Diagnosticar fotos</button></div>
+      </div>
+      <div class="card">
         <h2>Qué falta para publicar hoy</h2>
         <p class="sub">Regla de publicación: 3 reportes aprobados del mismo cultivo y día de corte. Esto se lee en vivo de la base.</p>
         <div id="faltaPublicar"><p class="vacio">Cargando datos en vivo…</p></div>
       </div>
       <div class="card">
         <h2>Precios por día · velas</h2>
-        <p class="sub">Cada vela es un día con reportes: apertura = primer precio del día, cierre = último, mechas = mínimo y máximo. Días sin reportes no tienen vela.</p>
+        <p class="sub">Velas pro: cada vela es un día. Apertura = promedio del primer 10% de reportes, cierre = promedio del último 10%, mechas = percentil 5–95 (sin que 2 precios extremos deformen la gráfica) y punto = promedio del día. Días sin reportes no tienen vela.</p>
         <div class="fila-flex" style="margin-bottom:10px">
           <label for="selCultivoVelas"><b>Cultivo:</b></label>
           <select class="campo" id="selCultivoVelas"><option value="">El de más reportes</option></select>
@@ -583,6 +602,7 @@ html[data-theme="verde"] .glass{background:linear-gradient(135deg,rgba(167,243,2
         </div>
         <div class="fila-flex">
           <button class="btn primary" type="button" id="csvRespaldo">Respaldo completo (ZIP)</button>
+          <button class="btn" type="button" id="jsonRespaldo">Respaldo JSON completo</button>
           <button class="btn" type="button" id="csvUsuarios">Usuarios y roles</button>
           <button class="btn" type="button" id="csvVerif">Verificaciones</button>
           <button class="btn" type="button" id="csvReportes">Reportes</button>
@@ -652,7 +672,7 @@ html[data-theme="verde"] .glass{background:linear-gradient(135deg,rgba(167,243,2
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.4.2 híbrido iOS con Análisis, alertas, mapa de hoy, turnos y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.5 híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1094,7 +1114,7 @@ function cargarConteos(esAuto){
     $("resHora").textContent = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
     renderPublicados(nA, nR);
     pintarSaludoSimon(nR, nS);
-    if (esAuto && ultimoRevision != null && nR != null && nR > ultimoRevision) {
+    if (esAuto && configAlertas().revision && ultimoRevision != null && nR != null && nR > ultimoRevision && nR >= configAlertas().minRevision) {
       toast("Entró un reporte nuevo a revisión. Ahora hay " + nR + ".", "aviso-t");
       if (seccionActual === "verif") cargarCola();
     }
@@ -1102,7 +1122,7 @@ function cargarConteos(esAuto){
       toast("Entró una sugerencia de punto nueva. Ahora hay " + nS + ".", "aviso-t");
       if (seccionActual === "sug") cargarSugerencias();
     }
-    if (esAuto && ultimoUsuarios != null && nU != null && nU > ultimoUsuarios) {
+    if (esAuto && configAlertas().usuarios && ultimoUsuarios != null && nU != null && nU > ultimoUsuarios) {
       toast("Entró un usuario nuevo. Ahora hay " + nU + " registrados.", "aviso-t");
       avisarNavegador("SIMA: usuario nuevo", "Ahora hay " + nU + " usuarios registrados.");
     }
@@ -1138,12 +1158,51 @@ function renderPublicados(nA, nR){
 
 /* ---------- Panel general: falta para publicar, dormidos, velas ---------- */
 function cargarPanel(){
+  pintarConfigAlertas();
   cargarConteos();
   cargarAlertasMapaWhatsapp();
   cargarFaltaPublicar();
   cargarDormidos();
   cargarVelas();
 }
+
+/* ---------- v3.5 Alertas configurables ---------- */
+function configAlertas(){
+  var def = { revision: true, raros: true, usuarios: true, umbral: 15, minRevision: 1 };
+  try {
+    var g = JSON.parse(localStorage.getItem("simaAdminAlertasConfig") || "null");
+    if (g) {
+      def.revision = g.revision !== false; def.raros = g.raros !== false; def.usuarios = g.usuarios !== false;
+      var u = Number(g.umbral); if (isFinite(u)) def.umbral = Math.min(50, Math.max(5, Math.round(u)));
+      var m = Number(g.minRevision); if (isFinite(m)) def.minRevision = Math.min(100, Math.max(1, Math.round(m)));
+    }
+  } catch(e) {}
+  return def;
+}
+function pintarConfigAlertas(){
+  var c = configAlertas();
+  [["cfgAlertaRevision", c.revision], ["cfgAlertaRaros", c.raros], ["cfgAlertaUsuarios", c.usuarios]].forEach(function(par){
+    var el = $(par[0]); if (el) el.checked = !!par[1];
+  });
+  var u = $("cfgUmbralRaro"); if (u) u.value = c.umbral;
+  var m = $("cfgMinRevision"); if (m) m.value = c.minRevision;
+}
+function guardarConfigAlertas(){
+  var c = {
+    revision: !!($("cfgAlertaRevision") && $("cfgAlertaRevision").checked),
+    raros: !!($("cfgAlertaRaros") && $("cfgAlertaRaros").checked),
+    usuarios: !!($("cfgAlertaUsuarios") && $("cfgAlertaUsuarios").checked),
+    umbral: Math.min(50, Math.max(5, Math.round(Number(($("cfgUmbralRaro") || {}).value) || 15))),
+    minRevision: Math.min(100, Math.max(1, Math.round(Number(($("cfgMinRevision") || {}).value) || 1)))
+  };
+  try { localStorage.setItem("simaAdminAlertasConfig", JSON.stringify(c)); } catch(e) {}
+  pintarConfigAlertas();
+  toast("Alertas guardadas en este navegador.", "ok-t");
+  cargarAlertasMapaWhatsapp();
+}
+document.addEventListener("change", function(e){
+  if (e.target && ["cfgAlertaRevision","cfgAlertaRaros","cfgAlertaUsuarios","cfgUmbralRaro","cfgMinRevision"].indexOf(e.target.id) !== -1) guardarConfigAlertas();
+});
 
 /* ---------- v3.4 Alertas, mapa de hoy, WhatsApp y turnos ---------- */
 function avisarNavegador(titulo, cuerpo){
@@ -1175,7 +1234,7 @@ function cargarAlertasMapaWhatsapp(){
   return Promise.all([
     cargarCultivos(),
     cliente.from("reportes_precio").select("id,folio,id_usuario,id_punto,id_cultivo,variedad,precio_kg,estado,fecha_corte,created_at,latitud,longitud")
-      .eq("fecha_corte", hoy).in("estado", ["aprobado", "en_revision"]).order("created_at", { ascending: false }).limit(500),
+      .eq("fecha_corte", hoy).in("estado", ["aprobado", "en_revision"]).order("created_at", { ascending: false }).limit(5000),
     cliente.from("usuarios").select("id_usuario,nombre,rol").order("nombre")
   ]).then(function(rs){
     var cultivos = rs[0] || [], filas = (rs[1] && rs[1].data) || [], usuarios = (rs[2] && rs[2].data) || [];
@@ -1186,17 +1245,19 @@ function cargarAlertasMapaWhatsapp(){
     var prom = {};
     aprobados.forEach(function(f){ var k=String(f.id_cultivo)+"|"+(f.variedad||""); (prom[k]=prom[k]||[]).push(Number(f.precio_kg)); });
     Object.keys(prom).forEach(function(k){ prom[k] = prom[k].reduce(function(a,b){return a+b;},0)/prom[k].length; });
-    function esRaro(f){ var p=prom[String(f.id_cultivo)+"|"+(f.variedad||"")]; return p && Math.abs(Number(f.precio_kg)-p)/p > UMBRAL_PRECIO_RARO; }
+    function esRaro(f){ var p=prom[String(f.id_cultivo)+"|"+(f.variedad||"")]; return p && Math.abs(Number(f.precio_kg)-p)/p > configAlertas().umbral / 100; }
     var raros = filas.filter(esRaro);
     var box = $("alertasPanel");
     if (box) {
       var html = "";
-      html += '<div class="rowline"><span class="k">Reportes nuevos en revisión</span><b>' + enRevision.length + '</b></div>';
-      html += '<div class="rowline"><span class="k">Precios raros hoy</span><b>' + raros.length + '</b></div>';
-      html += '<div class="rowline"><span class="k">Usuarios registrados</span><b>' + usuarios.length + '</b></div>';
-      if (enRevision.length) html += '<p class="sub" style="margin-top:8px">Último en revisión: ' + esc(enRevision[0].folio || "") + ' · ' + esc(nombreU[enRevision[0].id_usuario] || "Reportero") + ' · ' + dinero(enRevision[0].precio_kg) + '/kg · ' + haceTexto(enRevision[0].created_at) + ' <button class="btn small" type="button" data-ir="verif">Verificar</button></p>';
-      if (raros.length) html += '<p class="sub">Precio raro: ' + raros.slice(0,5).map(function(f){ return esc(f.folio || "") + " " + dinero(f.precio_kg) + "/kg"; }).join(" · ") + '</p>';
-      if (!enRevision.length && !raros.length) html += '<p class="sub" style="margin-top:8px">Sin alertas de reportes por ahora.</p>';
+      var cfgA = configAlertas();
+      if (cfgA.revision) html += '<div class="rowline"><span class="k">Reportes nuevos en revisión</span><b>' + enRevision.length + '</b></div>';
+      if (cfgA.raros) html += '<div class="rowline"><span class="k">Precios raros hoy (±' + cfgA.umbral + '%)</span><b>' + raros.length + '</b></div>';
+      if (cfgA.usuarios) html += '<div class="rowline"><span class="k">Usuarios registrados</span><b>' + usuarios.length + '</b></div>';
+      if (cfgA.revision && enRevision.length && enRevision.length < cfgA.minRevision) html += '<p class="sub" style="margin-top:8px">En revisión por debajo de tu mínimo de aviso (' + cfgA.minRevision + ').</p>';
+      if (cfgA.revision && enRevision.length >= cfgA.minRevision) html += '<p class="sub" style="margin-top:8px">Último en revisión: ' + esc(enRevision[0].folio || "") + ' · ' + esc(nombreU[enRevision[0].id_usuario] || "Reportero") + ' · ' + dinero(enRevision[0].precio_kg) + '/kg · ' + haceTexto(enRevision[0].created_at) + ' <button class="btn small" type="button" data-ir="verif">Verificar</button></p>';
+      if (cfgA.raros && raros.length) html += '<p class="sub">Precio raro: ' + raros.slice(0,5).map(function(f){ return esc(f.folio || "") + " " + dinero(f.precio_kg) + "/kg"; }).join(" · ") + '</p>';
+      if ((!cfgA.revision || enRevision.length < cfgA.minRevision) && (!cfgA.raros || !raros.length)) html += '<p class="sub" style="margin-top:8px">Sin alertas de reportes por ahora.</p>';
       box.innerHTML = html;
     }
     textoWhatsappCache = textoPromedioWhatsapp(filas, cultivos);
@@ -1277,6 +1338,104 @@ document.addEventListener("click", function(e){
   if (e.target && e.target.id === "btnCompartirWhatsapp") {
     if (!textoWhatsappCache) { toast("Todavía no hay promedio publicable hoy.", "aviso-t"); return; }
     window.open("https://wa.me/?text=" + encodeURIComponent(textoWhatsappCache), "_blank");
+  }
+});
+
+/* ---------- v3.5 Reporte semanal para Fomento Agropecuario ---------- */
+var textoSemanalCache = "";
+function textoReporteSemanal(filas, cultivos, desde, hasta){
+  var porDiaCultivo = {};
+  (filas || []).filter(function(f){ return f.estado === "aprobado"; }).forEach(function(f){
+    var precio = Number(f.precio_kg);
+    if (!isFinite(precio)) return;
+    var k = String(f.fecha_corte).slice(0,10) + "|" + String(f.id_cultivo) + "|" + (f.variedad || "");
+    (porDiaCultivo[k] = porDiaCultivo[k] || []).push(precio);
+  });
+  var porCultivo = {};
+  Object.keys(porDiaCultivo).sort().forEach(function(k){
+    var arr = porDiaCultivo[k];
+    if (arr.length < 3) return; /* regla: promedio diario solo con 3+ aprobados */
+    var partes = k.split("|");
+    var prom = arr.reduce(function(a,b){ return a+b; }, 0) / arr.length;
+    var ck = partes[1] + "|" + partes[2];
+    var c = porCultivo[ck] || (porCultivo[ck] = { dias: [], total: 0, sumaPonderada: 0 });
+    c.dias.push({ dia: partes[0], prom: prom, n: arr.length });
+    c.total += arr.length; c.sumaPonderada += prom * arr.length;
+  });
+  var lineas = ["SIMA Cítricos · Reporte semanal para Fomento Agropecuario",
+    "Martínez de la Torre, Veracruz · " + desde + " a " + hasta, ""];
+  var claves = Object.keys(porCultivo);
+  if (!claves.length) {
+    lineas.push("Esta semana todavía no hay promedios publicables: hacen falta 3 o más reportes aprobados por día y cultivo.");
+  }
+  claves.forEach(function(ck){
+    var partes = ck.split("|");
+    var cult = (cultivos || []).filter(function(x){ return String(x.id_cultivo) === partes[0]; })[0] || {};
+    var nombre = (cult.nombre || "Cítrico") + (partes[1] ? " " + partes[1] : (cult.variedad ? " " + cult.variedad : ""));
+    var c = porCultivo[ck];
+    lineas.push(nombre + ": promedio semanal $" + (c.sumaPonderada / c.total).toFixed(2) + "/kg · " +
+      c.dias.length + " día(s) con precio · " + c.total + " reportes aprobados");
+    c.dias.forEach(function(d){ lineas.push("  " + d.dia + ": $" + d.prom.toFixed(2) + "/kg (" + d.n + " reportes)"); });
+  });
+  lineas.push("", "Precio promedio municipal, sin exponer a nadie. Fuente: reportes verificados con foto y GPS en simainfocitricos.com");
+  return lineas.join("\n");
+}
+function cargarReporteSemanal(){
+  var box = $("reporteSemanal");
+  if (!box || !cliente) return Promise.resolve();
+  box.innerHTML = '<p class="vacio">Generando reporte de los últimos 7 días…</p>';
+  var hasta = hoyISO();
+  var d = new Date(); d.setDate(d.getDate() - 6);
+  var desde = d.toISOString().slice(0,10);
+  return Promise.all([
+    cargarCultivos(),
+    cliente.from("reportes_precio").select("id_cultivo,variedad,precio_kg,estado,fecha_corte")
+      .eq("estado", "aprobado").gte("fecha_corte", desde).lte("fecha_corte", hasta).limit(10000)
+  ]).then(function(rs){
+    textoSemanalCache = textoReporteSemanal((rs[1] && rs[1].data) || [], rs[0] || [], desde, hasta);
+    box.innerHTML = '<textarea class="campo" id="textoSemanal" rows="12" readonly style="width:100%">' + esc(textoSemanalCache) + '</textarea>';
+  }).catch(function(){ box.innerHTML = '<p class="vacio">No se pudo generar el reporte. Revisa tu conexión.</p>'; });
+}
+/* ---------- v3.5 Diagnóstico de fotos R2 (sin llaves) ---------- */
+function diagnosticarFotosR2(){
+  var box = $("diagR2");
+  if (!box || !cliente) return Promise.resolve();
+  box.innerHTML = '<p class="vacio">Diagnosticando fotos de hoy…</p>';
+  return cliente.from("reportes_precio").select("foto_url,fecha_corte")
+    .eq("fecha_corte", hoyISO()).limit(5000).then(function(r){
+    var filas = (r && r.data) || [];
+    var enR2 = filas.filter(function(f){ return esFotoR2(f.foto_url); }).length;
+    var enSupabase = filas.filter(function(f){ return typeof f.foto_url === "string" && f.foto_url.indexOf("supabase.co") !== -1; }).length;
+    var sinFoto = filas.length - enR2 - enSupabase;
+    return pedirFirmaR2(cliente, "firmar-subida", "reportes/diagnostico-panel.jpg").then(function(){
+      return { enR2: enR2, enSupabase: enSupabase, sinFoto: sinFoto, firma: "ok" };
+    }).catch(function(e){
+      return { enR2: enR2, enSupabase: enSupabase, sinFoto: sinFoto, firma: String((e && e.message) || e) };
+    });
+  }).then(function(d){
+    var lectura;
+    if (d.firma === "ok" && d.enR2 === 0 && d.enSupabase > 0) lectura = "El firmador responde, pero ninguna foto de hoy cayó en R2: la subida (PUT) al bucket está fallando y la app cae en silencio a Supabase. Revisa el CORS del bucket sima-fotos para simainfocitricos.com (PUT + content-type).";
+    else if (d.firma !== "ok") lectura = "El firmador de R2 no respondió bien (" + esc(d.firma) + "): revisa que la función fotos-r2 esté desplegada y sus secretos R2 configurados en Supabase. La app cae a Supabase mientras tanto.";
+    else lectura = "R2 está recibiendo fotos con normalidad.";
+    box.innerHTML =
+      '<div class="rowline"><span class="k">Fotos de hoy en R2</span><b>' + d.enR2 + '</b></div>' +
+      '<div class="rowline"><span class="k">Fotos de hoy en Supabase</span><b>' + d.enSupabase + '</b></div>' +
+      '<div class="rowline"><span class="k">Sin foto / otro</span><b>' + d.sinFoto + '</b></div>' +
+      '<div class="rowline"><span class="k">Firmador fotos-r2</span><b>' + (d.firma === "ok" ? "responde" : "falla") + '</b></div>' +
+      '<p class="sub" style="margin-top:8px">' + lectura + '</p>';
+  }).catch(function(){ box.innerHTML = '<p class="vacio">No se pudo diagnosticar. Revisa tu conexión.</p>'; });
+}
+document.addEventListener("click", function(e){
+  if (!e.target) return;
+  if (e.target.id === "btnReporteSemanal") cargarReporteSemanal();
+  if (e.target.id === "btnDiagR2") diagnosticarFotosR2();
+  if (e.target.id === "btnCopiarSemanal") {
+    if (!textoSemanalCache) { toast("Primero genera el reporte semanal.", "aviso-t"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(textoSemanalCache).then(function(){ toast("Reporte semanal copiado.", "ok-t"); });
+  }
+  if (e.target.id === "btnDescargarSemanal") {
+    if (!textoSemanalCache) { toast("Primero genera el reporte semanal.", "aviso-t"); return; }
+    downloadFile(nombreArchivo("sima-reporte-semanal-fomento", "txt"), textoSemanalCache, "text/plain;charset=utf-8");
   }
 });
 
@@ -1361,6 +1520,29 @@ function cargarDormidos(){
     box.innerHTML = '<p class="vacio">No se pudieron leer los puntos dormidos. Revisa tu conexión.</p>';
   });
 }
+/* Velas pro: apertura/cierre = promedio primer/último 10% del día,
+   mechas = percentil 5-95, prom = promedio del día. Con 1,500
+   reportes/día, 2 precios extremos ya no deforman la gráfica. */
+function percentil(ordenados, q){
+  if (!ordenados.length) return NaN;
+  if (ordenados.length === 1) return ordenados[0];
+  var pos = (ordenados.length - 1) * q;
+  var base = Math.floor(pos), resto = pos - base;
+  return ordenados[base] + (ordenados[Math.min(base + 1, ordenados.length - 1)] - ordenados[base]) * resto;
+}
+function promedioArr(arr){ return arr.reduce(function(a,b){ return a+b; }, 0) / arr.length; }
+function velaPro(dia, ps){
+  var n = ps.length;
+  var k = Math.max(1, Math.ceil(n * 0.10));
+  var ordenados = ps.slice().sort(function(a,b){ return a-b; });
+  return { dia: dia,
+    open: promedioArr(ps.slice(0, k)),
+    close: promedioArr(ps.slice(n - k)),
+    high: percentil(ordenados, 0.95),
+    low: percentil(ordenados, 0.05),
+    prom: promedioArr(ps),
+    maximo: ordenados[n - 1], minimo: ordenados[0], n: n };
+}
 function agruparVelas(filas, cultivoId){
   var porCultivo = {};
   (filas || []).forEach(function(f){
@@ -1385,8 +1567,7 @@ function agruparVelas(filas, cultivoId){
   var velas = Object.keys(porDia).sort().map(function(dia){
     var rs = porDia[dia].slice().sort(function(a, b){ return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
     var ps = rs.map(function(r){ return r.p; });
-    return { dia: dia, open: ps[0], close: ps[ps.length - 1],
-      high: Math.max.apply(null, ps), low: Math.min.apply(null, ps), n: ps.length };
+    return velaPro(dia, ps);
   });
   return { cultivo: mejor, velas: velas.slice(-60) };
 }
@@ -1423,12 +1604,13 @@ function renderVelas(res, nombreCultivo){
     var bw = Math.max(4, (Wd - ml - mr) / vs.length * 0.55);
     var x = X(i);
     s += '<line x1="' + x.toFixed(1) + '" y1="' + Y(v.high).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + Y(v.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5"/>';
-    s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(Math.max(v.open, v.close)).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(Y(v.open) - Y(v.close))).toFixed(1) + '" fill="' + col + '"/>';
+    s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(Math.max(v.open, v.close)).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(Y(v.open) - Y(v.close))).toFixed(1) + '" fill="' + col + '"><title>' + esc(v.dia) + ' · promedio ' + dinero(v.prom) + ' · ' + v.n + ' reportes · rango típico ' + dinero(v.low) + '–' + dinero(v.high) + '</title></rect>';
+    s += '<circle cx="' + x.toFixed(1) + '" cy="' + Y(v.prom).toFixed(1) + '" r="3" fill="var(--text)" stroke="' + col + '" stroke-width="1.5"/>';
     if (vs.length <= 31 || i % 2 === 0) s += '<text x="' + x.toFixed(1) + '" y="' + (Ht - 6) + '" style="fill:var(--muted)" font-size="11" text-anchor="middle">' + esc(v.dia.slice(5)) + '</text>';
   });
   s += '</svg>';
   var last = vs[vs.length - 1];
-  box.innerHTML = '<p class="sub" style="margin-bottom:6px"><b style="color:var(--text)">' + esc(nombreCultivo || "Precios") + ' · $/kg</b> · Último cierre: <b class="num" style="color:var(--text)">' + dinero(last.close) + '</b> (' + esc(last.dia) + ') · ' + vs.length + ' día(s) con reportes</p>' + s;
+  box.innerHTML = '<p class="sub" style="margin-bottom:6px"><b style="color:var(--text)">' + esc(nombreCultivo || "Precios") + ' · $/kg</b> · Último cierre: <b class="num" style="color:var(--text)">' + dinero(last.close) + '</b> · Promedio: <b class="num" style="color:var(--text)">' + dinero(last.prom) + '</b> (' + esc(last.dia) + ', ' + last.n + ' reportes) · ' + vs.length + ' día(s) con reportes</p>' + s;
 }
 function pintarVelas(){
   var sel = $("selCultivoVelas");
@@ -1444,7 +1626,7 @@ function cargarVelas(){
   return Promise.all([
     cargarCultivos(),
     cliente.from("reportes_precio").select("precio_kg,fecha_corte,created_at,id_cultivo")
-      .order("fecha_corte", { ascending: true }).limit(500)
+      .order("fecha_corte", { ascending: false }).order("created_at", { ascending: false }).limit(5000)
   ]).then(function(rs){
     if (rs[1].error) throw rs[1].error;
     velasFilas = rs[1].data || [];
@@ -2583,9 +2765,11 @@ function pintarUltimoRespaldo(){
   if (!el) return;
   var ultimo = null;
   try { ultimo = localStorage.getItem("simaAdminUltimoRespaldo"); } catch (e) { ultimo = null; }
+  var dias = ultimo ? Math.floor((Date.now() - new Date(ultimo).getTime()) / 86400000) : null;
   el.textContent = ultimo
-    ? "Último respaldo completo descargado en este navegador: " + fechaCorta(ultimo) + " (" + haceTexto(ultimo) + ")."
-    : "Todavía no descargas un respaldo completo en este navegador.";
+    ? "Último respaldo completo descargado en este navegador: " + fechaCorta(ultimo) + " (" + haceTexto(ultimo) + ")." +
+      (dias >= 7 ? " Ya pasaron " + dias + " días: descarga uno nuevo hoy." : "")
+    : "Todavía no descargas un respaldo completo en este navegador. Descarga uno hoy.";
 }
 function csvUsuariosTexto(){
   var lines = ["nombre,rol,puntos_sima,id_usuario"];
@@ -2767,6 +2951,50 @@ $("csvRespaldo").addEventListener("click", function(){
     btn.disabled = false;
     btn.textContent = "Respaldo completo (ZIP)";
   });
+});
+
+/* v3.5 Respaldo JSON completo: todas las tablas que el panel puede leer,
+   con rango de fechas en reportes/verificaciones. Sin llaves ni secretos. */
+function respaldoJsonTexto(){
+  var r = rangoFechas();
+  var qRep = cliente.from("reportes_precio").select("*").order("created_at", { ascending: false }).limit(5000);
+  qRep = aplicarRango(qRep, "created_at");
+  var qVer = cliente.from("verificaciones").select("*").order("created_at", { ascending: false }).limit(5000);
+  qVer = aplicarRango(qVer, "created_at");
+  return Promise.all([
+    cargarUsuariosBase().then(function(){ return usuariosCache; }),
+    qRep, qVer,
+    cliente.from("puntos_captura").select("*").order("nombre"),
+    cliente.from("puntos_sugeridos").select("*").order("created_at", { ascending: false }).limit(5000),
+    cargarCultivos()
+  ]).then(function(rs){
+    var datos = {
+      sistema: "SIMA Cítricos · respaldo del panel de administrador",
+      generado: new Date().toISOString(),
+      rango: { desde: r.desde, hasta: r.hasta },
+      usuarios: rs[0] || [],
+      reportes_precio: (rs[1] && rs[1].data) || [],
+      verificaciones: (rs[2] && rs[2].data) || [],
+      puntos_captura: (rs[3] && rs[3].data) || [],
+      puntos_sugeridos: (rs[4] && rs[4].data) || [],
+      cultivos: rs[5] || []
+    };
+    var conteos = {};
+    Object.keys(datos).forEach(function(k){ if (Array.isArray(datos[k])) conteos[k] = datos[k].length; });
+    return { texto: JSON.stringify(datos, null, 2), conteos: conteos };
+  });
+}
+$("jsonRespaldo").addEventListener("click", function(){
+  var btn = $("jsonRespaldo");
+  btn.disabled = true; btn.textContent = "Generando JSON…";
+  respaldoJsonTexto().then(function(r){
+    downloadFile(nombreArchivo("sima-respaldo-completo", "json"), r.texto, "application/json;charset=utf-8");
+    try { localStorage.setItem("simaAdminUltimoRespaldo", new Date().toISOString()); } catch(e) {}
+    pintarUltimoRespaldo();
+    avisoCSV("Respaldo JSON descargado: " + Object.keys(r.conteos).map(function(k){ return r.conteos[k] + " " + k; }).join(", ") + ".");
+  }).catch(function(){
+    toast("No se pudo generar el respaldo JSON. Revisa tu conexión e inténtalo de nuevo.", "error");
+  }).then(function(){ btn.disabled = false; btn.textContent = "Respaldo JSON completo"; });
 });
 
 /* ---------- Arranque ---------- */
