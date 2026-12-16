@@ -143,7 +143,7 @@ input.campo,select.campo{background:var(--inner);color:var(--text);border:1px so
 .mini-mapa{position:relative;width:220px;max-width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--inner)}
 .mini-mapa img{display:block;width:100%;height:130px;object-fit:cover}
 .mini-mapa .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-14px 0 0 -8px;background:var(--rojo);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
-#mapaPuntos{height:340px;border-radius:8px;border:1px solid var(--border);background:var(--inner);z-index:1}
+#mapaPuntos,#mapaHoy{height:340px;border-radius:8px;border:1px solid var(--border);background:var(--inner);z-index:1}
 .tabla-scroll{overflow-x:auto}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,380px)}
 .toast{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--verde);border-radius:8px;padding:12px 14px;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
@@ -213,7 +213,7 @@ nav.menu button .n{border-radius:999px;background:rgba(255,255,255,.10);border:0
 .rep .acc .btn.aprobar,.rep .acc .btn.rechazar{flex:1;min-height:56px;font-size:17px;font-weight:800}
 .foto-mini{border-radius:16px}
 .mini-mapa{border-radius:16px}
-#mapaPuntos{border-radius:20px}
+#mapaPuntos,#mapaHoy{border-radius:20px}
 input.campo,select.campo,select.rol{border-radius:999px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);padding:11px 16px}
 table{font-size:15px}
 th{letter-spacing:.04em}
@@ -341,6 +341,24 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
       </div>
       <div class="aviso"><b>Congelamiento activo:</b> la app SIMA solo permite entrar a los administradores por ahora. Esta consola ya era solo para administradores y no cambia.</div>
       <div class="card">
+        <h2>Alertas</h2>
+        <p class="sub">Reporte nuevo, precio raro y usuario nuevo. Se actualiza solo cada minuto; también puedes pedir permiso para avisos del navegador.</p>
+        <div id="alertasPanel"><p class="vacio">Cargando alertas en vivo…</p></div>
+        <div class="fila-flex" style="margin-top:10px"><button class="btn small" type="button" id="btnAvisosNavegador">Activar avisos del navegador</button></div>
+      </div>
+      <div class="card">
+        <h2>Mapa en vivo de reportes de hoy</h2>
+        <p class="sub">Verde aprobado, ámbar en revisión, rojo precio raro. Solo se ve en este panel de administrador.</p>
+        <div id="mapaHoy" aria-label="Mapa en vivo de reportes de hoy"></div>
+        <p class="sub" id="mapaHoyNota" style="margin-top:8px"></p>
+      </div>
+      <div class="card">
+        <h2>Promedio del día para WhatsApp</h2>
+        <p class="sub">Texto listo para copiar o compartir. Solo promedio municipal con 3 o más reportes aprobados; nunca montos por punto.</p>
+        <div id="promedioWhatsapp"><p class="vacio">Cargando promedio de hoy…</p></div>
+        <div class="fila-flex" style="margin-top:10px"><button class="btn small primary" type="button" id="btnCopiarWhatsapp">Copiar texto</button><button class="btn small" type="button" id="btnCompartirWhatsapp">Compartir por WhatsApp</button></div>
+      </div>
+      <div class="card">
         <h2>Qué falta para publicar hoy</h2>
         <p class="sub">Regla de publicación: 3 reportes aprobados del mismo cultivo y día de corte. Esto se lee en vivo de la base.</p>
         <div id="faltaPublicar"><p class="vacio">Cargando datos en vivo…</p></div>
@@ -395,6 +413,12 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
           </select>
         </div>
         <div id="usuariosError" class="aviso error hidden"></div>
+        <div class="card" style="margin:12px 0">
+          <h3>Verificadores: turnos y quién aprobó</h3>
+          <p class="sub">Asigna turno por persona (se guarda en este navegador) y revisa aprobaciones/rechazos recientes de la base.</p>
+          <div id="turnosVerificadores"><p class="vacio">Cargando verificadores…</p></div>
+          <div id="quienAprobo" style="margin-top:12px"><p class="vacio">Cargando quién aprobó…</p></div>
+        </div>
         <div id="usuariosLista"><p class="vacio">Cargando usuarios…</p></div>
       </div>
     </section>
@@ -569,7 +593,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.3 híbrido iOS con Análisis · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.4 híbrido iOS con Análisis, alertas, mapa de hoy y turnos · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -684,6 +708,9 @@ var seccionActual = "panel";
 var cargado = {};
 var ultimoRevision = null;
 var ultimoSugerencias = null;
+var ultimoUsuarios = null;
+var mapaHoyObj = null;
+var textoWhatsappCache = "";
 var verifActiva = 0;
 var mapaPuntosObj = null;
 var leafletCargando = null;
@@ -1016,6 +1043,12 @@ function cargarConteos(esAuto){
       toast("Entró una sugerencia de punto nueva. Ahora hay " + nS + ".", "aviso-t");
       if (seccionActual === "sug") cargarSugerencias();
     }
+    if (esAuto && ultimoUsuarios != null && nU != null && nU > ultimoUsuarios) {
+      toast("Entró un usuario nuevo. Ahora hay " + nU + " registrados.", "aviso-t");
+      avisarNavegador("SIMA: usuario nuevo", "Ahora hay " + nU + " usuarios registrados.");
+    }
+    if (esAuto) cargarAlertasMapaWhatsapp();
+    if (nU != null) ultimoUsuarios = nU;
     if (nR != null) ultimoRevision = nR;
     if (nS != null) ultimoSugerencias = nS;
   }).catch(function(){ /* los conteos quedan como estaban */ });
@@ -1047,10 +1080,147 @@ function renderPublicados(nA, nR){
 /* ---------- Panel general: falta para publicar, dormidos, velas ---------- */
 function cargarPanel(){
   cargarConteos();
+  cargarAlertasMapaWhatsapp();
   cargarFaltaPublicar();
   cargarDormidos();
   cargarVelas();
 }
+
+/* ---------- v3.4 Alertas, mapa de hoy, WhatsApp y turnos ---------- */
+function avisarNavegador(titulo, cuerpo){
+  try {
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") new Notification(titulo, { body: cuerpo });
+  } catch(e) {}
+}
+function textoPromedioWhatsapp(filas, cultivos){
+  var porCultivo = {};
+  (filas || []).filter(function(f){ return f.estado === "aprobado"; }).forEach(function(f){
+    var k = String(f.id_cultivo) + "|" + (f.variedad || "");
+    (porCultivo[k] = porCultivo[k] || []).push(f);
+  });
+  var lineas = [];
+  Object.keys(porCultivo).forEach(function(k){
+    var arr = porCultivo[k];
+    if (arr.length < 3) return;
+    var c = (cultivos || []).filter(function(x){ return String(x.id_cultivo) === String(arr[0].id_cultivo); })[0] || {};
+    var nombre = (c.nombre || "Cítrico") + (arr[0].variedad || c.variedad ? " " + (arr[0].variedad || c.variedad) : "");
+    var prom = arr.reduce(function(a,f){ return a + Number(f.precio_kg || 0); }, 0) / arr.length;
+    lineas.push(nombre + ": $" + prom.toFixed(2) + "/kg (promedio de " + arr.length + " reportes aprobados)");
+  });
+  if (!lineas.length) return "";
+  return "SIMA Cítricos · Precio promedio de Martínez de la Torre · " + hoyISO() + "\n" + lineas.join("\n") + "\nPrecio promedio municipal, sin exponer a nadie. Consulta en simainfocitricos.com";
+}
+function cargarAlertasMapaWhatsapp(){
+  if (!cliente || !simaUsuario) return Promise.resolve();
+  var hoy = hoyISO();
+  return Promise.all([
+    cargarCultivos(),
+    cliente.from("reportes_precio").select("id,folio,id_usuario,id_punto,id_cultivo,variedad,precio_kg,estado,fecha_corte,created_at,latitud,longitud")
+      .eq("fecha_corte", hoy).in("estado", ["aprobado", "en_revision"]).order("created_at", { ascending: false }).limit(500),
+    cliente.from("usuarios").select("id_usuario,nombre,rol").order("nombre")
+  ]).then(function(rs){
+    var cultivos = rs[0] || [], filas = (rs[1] && rs[1].data) || [], usuarios = (rs[2] && rs[2].data) || [];
+    var nombreU = {}; usuarios.forEach(function(u){ nombreU[u.id_usuario] = u.nombre; });
+    var aprobados = filas.filter(function(f){ return f.estado === "aprobado"; });
+    var enRevision = filas.filter(function(f){ return f.estado === "en_revision"; });
+    // precio raro: >15% del promedio aprobado del mismo cultivo/variedad
+    var prom = {};
+    aprobados.forEach(function(f){ var k=String(f.id_cultivo)+"|"+(f.variedad||""); (prom[k]=prom[k]||[]).push(Number(f.precio_kg)); });
+    Object.keys(prom).forEach(function(k){ prom[k] = prom[k].reduce(function(a,b){return a+b;},0)/prom[k].length; });
+    function esRaro(f){ var p=prom[String(f.id_cultivo)+"|"+(f.variedad||"")]; return p && Math.abs(Number(f.precio_kg)-p)/p > UMBRAL_PRECIO_RARO; }
+    var raros = filas.filter(esRaro);
+    var box = $("alertasPanel");
+    if (box) {
+      var html = "";
+      html += '<div class="rowline"><span class="k">Reportes nuevos en revisión</span><b>' + enRevision.length + '</b></div>';
+      html += '<div class="rowline"><span class="k">Precios raros hoy</span><b>' + raros.length + '</b></div>';
+      html += '<div class="rowline"><span class="k">Usuarios registrados</span><b>' + usuarios.length + '</b></div>';
+      if (enRevision.length) html += '<p class="sub" style="margin-top:8px">Último en revisión: ' + esc(enRevision[0].folio || "") + ' · ' + esc(nombreU[enRevision[0].id_usuario] || "Reportero") + ' · ' + dinero(enRevision[0].precio_kg) + '/kg · ' + haceTexto(enRevision[0].created_at) + ' <button class="btn small" type="button" data-ir="verif">Verificar</button></p>';
+      if (raros.length) html += '<p class="sub">Precio raro: ' + raros.slice(0,5).map(function(f){ return esc(f.folio || "") + " " + dinero(f.precio_kg) + "/kg"; }).join(" · ") + '</p>';
+      if (!enRevision.length && !raros.length) html += '<p class="sub" style="margin-top:8px">Sin alertas de reportes por ahora.</p>';
+      box.innerHTML = html;
+    }
+    textoWhatsappCache = textoPromedioWhatsapp(filas, cultivos);
+    var w = $("promedioWhatsapp");
+    if (w) w.innerHTML = textoWhatsappCache
+      ? '<textarea class="campo" id="textoWhatsapp" rows="5" readonly style="width:100%">' + esc(textoWhatsappCache) + '</textarea>'
+      : '<p class="vacio">Todavía no hay promedio publicable hoy: hacen falta 3 o más reportes aprobados del mismo cultivo.</p>';
+    pintarMapaHoy(filas, esRaro, nombreU);
+  }).catch(function(){
+    var box = $("alertasPanel"); if (box) box.innerHTML = '<p class="vacio">No se pudieron cargar las alertas. Revisa tu conexión.</p>';
+  });
+}
+function pintarMapaHoy(filas, esRaro, nombreU){
+  var caja = $("mapaHoy"), nota = $("mapaHoyNota");
+  if (!caja) return;
+  var conGPS = (filas || []).filter(function(f){ return f.latitud != null && f.longitud != null; });
+  if (!conGPS.length) { caja.innerHTML = '<p class="vacio">Hoy todavía no hay reportes con GPS para el mapa.</p>'; if (nota) nota.textContent=""; return; }
+  cargarLeaflet().then(function(L){
+    if (!mapaHoyObj) {
+      mapaHoyObj = L.map(caja).setView([20.060, -97.055], 12);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri World Street Map", maxZoom: 18 }).addTo(mapaHoyObj);
+      mapaHoyObj._capa = L.layerGroup().addTo(mapaHoyObj);
+    }
+    var capa = mapaHoyObj._capa; capa.clearLayers(); var limites=[];
+    conGPS.forEach(function(f){
+      var color = esRaro(f) ? "#EF4444" : (f.estado === "aprobado" ? "#22C55E" : "#F59E0B");
+      L.circleMarker([Number(f.latitud), Number(f.longitud)], { radius: 9, color:"#ffffff", weight:2, fillColor:color, fillOpacity:0.92 })
+        .addTo(capa).bindPopup("<b>" + esc(f.folio || "Reporte") + "</b><br>" + dinero(f.precio_kg) + "/kg · " + esc(f.estado) + (esRaro(f) ? " · precio raro" : "") + "<br>" + esc(nombreU[f.id_usuario] || "Reportero") + " · " + haceTexto(f.created_at));
+      limites.push([Number(f.latitud), Number(f.longitud)]);
+    });
+    if (limites.length > 1) mapaHoyObj.fitBounds(limites, { padding:[30,30] });
+    setTimeout(function(){ mapaHoyObj.invalidateSize(); }, 80);
+    if (nota) nota.textContent = conGPS.length + " reporte(s) de hoy con GPS en el mapa.";
+  }).catch(function(){ caja.innerHTML = '<p class="vacio">No se pudo cargar el mapa de hoy (revisa tu conexión).</p>'; });
+}
+function cargarTurnosVerificadores(){
+  var box = $("turnosVerificadores"), quien = $("quienAprobo");
+  if (!box || !cliente) return Promise.resolve();
+  var turnos = {};
+  try { turnos = JSON.parse(localStorage.getItem("simaAdminTurnos") || "{}"); } catch(e) { turnos = {}; }
+  return Promise.all([
+    cargarUsuariosBase(),
+    cliente.from("verificaciones").select("id_reporte,id_verificador,resultado,created_at").order("created_at", { ascending:false }).limit(30)
+  ]).then(function(rs){
+    var vers = (rs[1] && rs[1].data) || [];
+    var equipo = usuariosCache.filter(function(u){ return u.rol === "verificador" || u.rol === "administrador"; });
+    box.innerHTML = equipo.length ? equipo.map(function(u){
+      var t = turnos[u.id_usuario] || "";
+      return '<div class="rowline"><span class="k">' + esc(u.nombre || "Sin nombre") + ' · ' + esc(u.rol) + '</span>' +
+        '<select class="campo" data-turno="' + esc(u.id_usuario) + '" aria-label="Turno de ' + esc(u.nombre || "") + '">' +
+        '<option value="">Sin turno</option>' +
+        ["Mañana 10:00-13:00","Tarde 13:00-16:00","Noche"].map(function(op){ return '<option' + (t===op?' selected':'') + '>' + op + '</option>'; }).join("") +
+        '</select></div>';
+    }).join("") : '<p class="vacio">Todavía no hay verificadores. Cambia el rol de una persona a verificador en la tabla de abajo.</p>';
+    box.querySelectorAll("[data-turno]").forEach(function(sel){
+      sel.addEventListener("change", function(){
+        turnos[sel.getAttribute("data-turno")] = sel.value;
+        try { localStorage.setItem("simaAdminTurnos", JSON.stringify(turnos)); } catch(e) {}
+        toast("Turno guardado en este navegador.", "ok-t");
+      });
+    });
+    var nombreU = {}; usuariosCache.forEach(function(u){ nombreU[u.id_usuario]=u.nombre; });
+    if (quien) quien.innerHTML = '<h4>Quién aprobó o rechazó (últimos 30)</h4>' + (vers.length ? vers.map(function(v){
+      return '<div class="rowline"><span class="k">' + esc(nombreU[v.id_verificador] || "Verificador") + '</span><span>' + esc(v.resultado) + ' · ' + fechaCorta(v.created_at) + '</span></div>';
+    }).join("") : '<p class="vacio">Todavía no hay verificaciones registradas.</p>');
+  }).catch(function(){ if (box) box.innerHTML = '<p class="vacio">No se pudieron cargar los turnos.</p>'; });
+}
+document.addEventListener("click", function(e){
+  if (e.target && e.target.id === "btnAvisosNavegador") {
+    if (typeof Notification === "undefined") { toast("Este navegador no permite avisos.", "error-t"); return; }
+    Notification.requestPermission().then(function(p){ toast(p === "granted" ? "Avisos del navegador activados." : "Avisos no activados.", p === "granted" ? "ok-t" : "aviso-t"); });
+  }
+  if (e.target && e.target.id === "btnCopiarWhatsapp") {
+    if (!textoWhatsappCache) { toast("Todavía no hay promedio publicable hoy.", "aviso-t"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(textoWhatsappCache).then(function(){ toast("Texto copiado para WhatsApp.", "ok-t"); });
+    else { var t=$("textoWhatsapp"); if (t) { t.select(); document.execCommand("copy"); toast("Texto copiado para WhatsApp.", "ok-t"); } }
+  }
+  if (e.target && e.target.id === "btnCompartirWhatsapp") {
+    if (!textoWhatsappCache) { toast("Todavía no hay promedio publicable hoy.", "aviso-t"); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(textoWhatsappCache), "_blank");
+  }
+});
+
 function cargarCultivos(){
   if (cultivosCache.length) return Promise.resolve(cultivosCache);
   return cliente.from("cultivos").select("id_cultivo,nombre,variedad").then(function(r){
@@ -1472,6 +1642,7 @@ function cargarUsuarios(){
       if (!a.ultimo) a.ultimo = f.created_at;
     });
     renderUsuarios();
+    cargarTurnosVerificadores();
   }).catch(function(e){
     mostrarError("usuariosError", "No se pudo cargar la lista de usuarios. Revisa tu conexión e inténtalo de nuevo." + (e && e.message ? " (" + e.message + ")" : ""));
   });
