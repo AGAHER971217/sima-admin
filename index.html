@@ -641,6 +641,11 @@ table td,table th{font-variant-numeric:tabular-nums}
         </div>
       </div>
       <div class="card">
+        <h2>Espectro del mercado 3D</h2>
+        <p class="sub"><b>Para qué sirve:</b> ver dónde se concentra el mercado. Cada barra agrupa reportes aprobados por precio y hora; la altura son los kilos. La montaña es el precio vivo; los picos aislados son precios raros. Se llena solo conforme llegan reportes diarios.</p>
+        <div id="anEspectro"><p class="vacio">Cargando espectro…</p></div>
+      </div>
+      <div class="card">
         <h2>Qué punto paga mejor o peor</h2>
         <p class="sub"><b>Para qué sirve:</b> saber qué báscula paga sistemáticamente abajo del promedio y en qué cultivo. Es la información que un productor necesita para decidir dónde vender y negociar.</p>
         <div id="anPuntos"><p class="vacio">Cargando análisis…</p></div>
@@ -752,7 +757,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.7 illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.9 espectro 3D illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -2634,6 +2639,46 @@ function cargarAnalisis(){
     function nomC(id){ var c = mapC[id]; return c ? (c.nombre + (c.variedad ? " · " + c.variedad : "")) : "Cultivo"; }
     function nomU(id){ return (mapU[id] && mapU[id].nombre) || String(id || "").slice(0,8); }
     var aprobados = reps.filter(function(r){ return r.estado === "aprobado" && Number(r.precio_kg) > 0; });
+
+
+    /* Bloque 0: espectro 3D agrupado precio x hora, altura kilos */
+    (function(){
+      var box = $("anEspectro"); if (!box) return;
+      if (aprobados.length < 3) { box.innerHTML = '<p class="vacio">Todavía hay ' + aprobados.length + ' reporte(s) aprobado(s). El espectro se forma con reportes diarios; cada reporte nuevo levanta su barra.</p>'; return; }
+      var precios = aprobados.map(function(r){ return Number(r.precio_kg); });
+      var minP = Math.min.apply(null, precios), maxP = Math.max.apply(null, precios);
+      if (maxP - minP < 1) { maxP = minP + 1; }
+      var NB = 16, grupos = {}, maxK = 0;
+      aprobados.forEach(function(r){
+        var h = new Date(r.created_at).getHours();
+        var b = Math.min(NB - 1, Math.floor((Number(r.precio_kg) - minP) / (maxP - minP) * NB));
+        var k = b + "|" + h;
+        grupos[k] = (grupos[k] || 0) + (Number(r.kilos) || 0);
+        if (grupos[k] > maxK) maxK = grupos[k];
+      });
+      var horas = []; for (var hh = 0; hh < 24; hh++) horas.push(hh);
+      var W = 720, H = 380, ox = 90, oy = 300, dx = 22, dy = 11;
+      var celdas = [];
+      Object.keys(grupos).forEach(function(k){
+        var par = k.split("|"), b = Number(par[0]), h = Number(par[1]);
+        celdas.push({ b: b, h: h, kilos: grupos[k] });
+      });
+      celdas.sort(function(a, c){ return (a.b + a.h) - (c.b + c.h); });
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Espectro 3D del mercado agrupado por precio y hora" style="background:#050807;border-radius:12px">';
+      celdas.forEach(function(c){
+        var x = ox + c.h * dx - c.b * dx * 0.55;
+        var y = oy - c.h * dy * 0.4 - c.b * dy;
+        var alt = maxK ? 8 + (c.kilos / maxK) * 190 : 8;
+        var t = maxK ? c.kilos / maxK : 0;
+        var col = t > 0.66 ? "#ffd166" : t > 0.33 ? "#ff8c1a" : "#7c3aed";
+        svg += '<polygon points="' + x + ',' + y + ' ' + (x + dx) + ',' + (y - dy) + ' ' + (x + dx) + ',' + (y - dy - alt) + ' ' + x + ',' + (y - alt) + '" fill="' + col + '" opacity="0.92"/>';
+        svg += '<polygon points="' + x + ',' + (y - alt) + ' ' + (x + dx) + ',' + (y - dy - alt) + ' ' + (x + dx * 1.55) + ',' + (y - dy * 0.45 - alt) + ' ' + (x + dx * 0.55) + ',' + (y + dy * 0.55 - alt) + '" fill="' + col + '" opacity="0.65"/>';
+      });
+      svg += '<text x="24" y="34" fill="#fff" font-size="15" font-weight="700">Espectro del mercado · ' + aprobados.length + ' reportes aprobados</text>';
+      svg += '<text x="24" y="56" fill="#cbd5e1" font-size="12">Precio $' + minP.toFixed(2) + ' a $' + maxP.toFixed(2) + '/kg · hora de captura · altura = kilos agrupados</text>';
+      svg += '</svg>';
+      box.innerHTML = svg + '<p class="sub">Datos reales de la base, solo reportes aprobados. Con pocos reportes se ven barras sueltas; con volumen diario se forma la montaña del precio.</p>';
+    })();
 
     /* Bloque 1: punto vs promedio por cultivo */
     (function(){
