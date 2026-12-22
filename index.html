@@ -256,7 +256,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
   .wrap{padding:14px 14px 30px}
   nav.menu{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:28px;padding:8px 6px;overflow:visible;background:rgba(16,25,43,.82);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   nav.menu button{flex:1;min-height:58px;border-radius:20px;font-size:11px;padding:7px 2px}
-  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"],nav.menu button[data-sec="analisis"]{display:none}
+  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"],nav.menu button[data-sec="analisis"],nav.menu button[data-sec="mando"]{display:none}
   nav.menu button[data-sec="panel"]{order:1}
   nav.menu button[data-sec="sug"]{order:2}
   nav.menu button[data-sec="verif"]{order:3;flex:0 0 76px}
@@ -405,7 +405,32 @@ table td,table th{font-variant-numeric:tabular-nums}
 /* v3.7 identidad SIMA: acentos citricos sobre illos oscuro */
 :root{--illos-turq:#B7D94A;--illos-verde:#F5B841;--illos-amar:#F28C28}
 </style>
-<style id="buscador-animado">input[type="search"]{border-radius:999px!important;padding:14px 20px!important;transition:all .3s ease}input[type="search"]:focus{border-color:#ffb020!important;box-shadow:0 0 0 4px rgba(255,176,32,.18);transform:scale(1.01)}@keyframes simaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}tbody tr{animation:simaIn .3s ease both}.toast{border-radius:999px!important;animation:simaIn .35s ease both}</style></head>
+<style id="buscador-animado">input[type="search"]{border-radius:999px!important;padding:14px 20px!important;transition:all .3s ease}input[type="search"]:focus{border-color:#ffb020!important;box-shadow:0 0 0 4px rgba(255,176,32,.18);transform:scale(1.01)}@keyframes simaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}tbody tr{animation:simaIn .3s ease both}.toast{border-radius:999px!important;animation:simaIn .35s ease both}</style><style id="centro-mando">
+.mando{background:#03130b;color:#eafff1;border:1px solid #1f7a4d;border-radius:24px;padding:22px;overflow:hidden;background-image:linear-gradient(rgba(74,222,128,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.05) 1px,transparent 1px);background-size:44px 44px}
+.mando-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start}
+.mando h2{color:#86efac;margin:0;font-size:30px;letter-spacing:.02em}
+.mando .mando-sub{color:#a7c4b5;font-family:monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.mando-badge{background:#fbbf24;color:#1c1200;font-weight:800;border-radius:999px;padding:10px 18px}
+.mando-grid{display:grid;grid-template-columns:300px 1fr 300px;gap:18px;margin-top:20px;align-items:stretch}
+.mando-card{background:rgba(3,25,15,.88);border:1px solid #2f9e63;border-radius:20px;padding:20px}
+.mando-lbl{color:#86efac;font-family:monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.mando-precio{color:#fcd34d;font-size:54px;font-weight:900;line-height:1;margin:10px 0}
+.mando-precio small{font-size:20px;color:#d1fae5}
+.mando-cultivo{font-size:26px;font-weight:800}
+.mando-dim{color:#a7c4b5}
+.mando-row{border-top:1px solid rgba(134,239,172,.35);padding:14px 0}
+.mando-row b{font-size:22px;display:block;margin-top:4px}
+.mando-radar{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center}
+.mando-rings{position:absolute;width:min(560px,92%);aspect-ratio:1;border:1px solid rgba(74,222,128,.55);border-radius:50%;box-shadow:0 0 0 52px rgba(74,222,128,.03),0 0 0 104px rgba(74,222,128,.025),inset 0 0 0 52px rgba(74,222,128,.03),inset 0 0 0 104px rgba(74,222,128,.025)}
+.mando-centro{position:relative;text-align:center;z-index:2}
+.mando-punto{width:34px;height:34px;background:#86efac;border-radius:50%;margin:0 auto;box-shadow:0 0 0 10px rgba(134,239,172,.15),0 0 34px #22c55e}
+.mando-centro b{font-size:28px;letter-spacing:.06em}
+.mando-dot{position:absolute;width:9px;height:9px;background:#fbbf24;border-radius:50%;z-index:1;box-shadow:0 0 10px rgba(251,191,36,.8)}
+.mando-chip{position:absolute;background:rgba(3,25,15,.92);border:1px solid #2f9e63;border-radius:10px;padding:7px 10px;color:#d1fae5;z-index:2}
+.mando-foot{margin-top:18px;border:1px solid #2f9e63;border-radius:16px;padding:14px 18px;font-family:monospace;color:#a7c4b5}
+.mando-quote{color:#fcd34d;font-weight:800;font-size:20px}
+@media(max-width:1100px){.mando-grid{grid-template-columns:1fr}.mando-radar{min-height:420px}}
+</style></head>
 <body>
 
 <header class="topbar">
@@ -456,6 +481,7 @@ table td,table th{font-variant-numeric:tabular-nums}
   <nav class="menu glass" id="menu">
     <div class="lbl">Consola</div>
     <button type="button" data-sec="panel" class="activo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel general</button>
+    <button type="button" data-sec="mando"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Centro de mando</button>
     <button type="button" data-sec="verif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verificar <span class="n" id="navVerif">–</span></button>
     <button type="button" data-sec="usuarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuarios y roles</button>
     <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Puntos</button>
@@ -546,6 +572,46 @@ table td,table th{font-variant-numeric:tabular-nums}
         <div id="puntosDormidos"><p class="vacio">Cargando datos en vivo…</p></div>
         <button class="btn" type="button" data-ir="puntos">Ir a Puntos</button>
         <button class="btn" type="button" data-ir="verif">Ir a Verificación</button>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-mando">
+      <div class="mando">
+        <div class="mando-top">
+          <div><h2>SIMA CÍTRICOS</h2><div class="mando-sub">Centro de mando · Martínez de la Torre</div></div>
+          <div class="mando-badge" id="mandoEstado">Cargando datos en vivo…</div>
+        </div>
+        <div class="mando-grid">
+          <div class="mando-card">
+            <div class="mando-lbl">Precio municipal</div>
+            <div class="mando-cultivo" id="mandoCultivo">–</div>
+            <div class="mando-precio" id="mandoPrecio">–</div>
+            <div id="mandoFecha">Cargando…</div>
+            <div class="mando-dim">Promedio municipal, sin exponer a nadie</div>
+            <div class="mando-row"><span class="mando-lbl">Puntos</span><b id="mandoPuntos">–</b></div>
+            <div class="mando-row"><span class="mando-lbl">Usuarios</span><b id="mandoUsuarios">–</b></div>
+            <div class="mando-row"><span class="mando-lbl">Verificación</span><b id="mandoRevision">humana, en cola</b></div>
+            <div class="mando-row"><span class="mando-lbl">Meta real</span><b>30–100 / día</b></div>
+          </div>
+          <div class="mando-radar" aria-label="Esquema visual de Martínez al centro">
+            <div class="mando-rings"></div>
+            <div id="mandoDots"></div>
+            <span class="mando-chip" style="left:8%;top:18%">San Manuel</span>
+            <span class="mando-chip" style="right:4%;top:28%">Puntos de acopio</span>
+            <span class="mando-chip" style="left:12%;bottom:14%">Reportes con foto + GPS</span>
+            <span class="mando-chip" style="right:8%;bottom:20%">Precio del día</span>
+            <div class="mando-centro"><div class="mando-punto"></div><b>MARTÍNEZ</b></div>
+          </div>
+          <div class="mando-card">
+            <div class="mando-lbl">Operación hoy</div>
+            <div class="mando-row"><span class="mando-dim">Piso para publicar</span><b>3 reportes aprobados</b></div>
+            <div class="mando-row"><span class="mando-dim">Difusión</span><b>solo promedio municipal</b></div>
+            <div class="mando-row"><span class="mando-dim">Roles</span><b>privilegiado: administrador</b></div>
+            <div class="mando-row"><span class="mando-dim">Siguiente</span><b>5 puntos + 5–10 productores</b></div>
+            <p class="mando-quote">“Primera fila del mercado cítrico de México”</p>
+          </div>
+        </div>
+        <div class="mando-foot">LIMÓN · NARANJA · TORONJA · MANDARINA · FREMONT — esquema visual, datos en vivo de la base · sin montos por punto</div>
       </div>
     </section>
 
@@ -765,13 +831,14 @@ table td,table th{font-variant-numeric:tabular-nums}
   <div class="hoja">
     <div class="asa"></div>
     <h3 id="hojaMasTitulo">Más</h3>
+    <button type="button" class="fila" data-mas="mando"><span class="ic" style="background:#16A34A"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>Centro de mando<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="usuarios"><span class="ic" style="background:#3B82F6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Usuarios y roles<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="mov"><span class="ic" style="background:#F59E0B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Movimientos<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="analisis"><span class="ic" style="background:#8B5CF6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span><span>Análisis</span></button>
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1016,7 +1083,7 @@ function hidratarFotosPanel(raiz){
 }
 
 /* ---------- Navegación con hash y carga por sección ---------- */
-var SECCIONES = ["panel", "verif", "usuarios", "puntos", "sug", "mov", "analisis", "resp"];
+var SECCIONES = ["panel", "mando", "verif", "usuarios", "puntos", "sug", "mov", "analisis", "resp"];
 function irSeccion(nombre, forzar){
   if (SECCIONES.indexOf(nombre) === -1) nombre = "panel";
   seccionActual = nombre;
@@ -1024,7 +1091,7 @@ function irSeccion(nombre, forzar){
   var botones = document.querySelectorAll("#menu button[data-sec]");
   for (var i = 0; i < botones.length; i++) botones[i].classList.toggle("activo", botones[i].getAttribute("data-sec") === nombre);
   var btnMas = document.getElementById("btnMas");
-  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp" || nombre === "analisis");
+  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp" || nombre === "analisis" || nombre === "mando");
   var secs = document.querySelectorAll("main section.sec");
   for (var j = 0; j < secs.length; j++) secs[j].classList.toggle("activo", secs[j].id === "sec-" + nombre);
   if (!simaUsuario || simaRolDB !== "administrador") return;
@@ -1032,6 +1099,7 @@ function irSeccion(nombre, forzar){
   if (cargado[nombre]) { if (nombre === "puntos") pintarMapaPuntos(); return; }
   cargado[nombre] = true;
   if (nombre === "panel") cargarPanel();
+  if (nombre === "mando") cargarMando();
   if (nombre === "verif") cargarCola();
   if (nombre === "usuarios") cargarUsuarios();
   if (nombre === "puntos") cargarPuntos();
@@ -1182,6 +1250,52 @@ function iniciarAutoActualizacion(){
     if (!simaUsuario || simaRolDB !== "administrador" || document.hidden) return;
     cargarConteos(true);
   }, 60000);
+}
+
+
+/* ---------- Centro de mando v3.13: solo promedios municipales en vivo ---------- */
+function cargarMando(){
+  if (!cliente || !simaUsuario) return;
+  var pos = [[22,30],[30,22],[38,34],[62,24],[72,36],[80,52],[68,68],[55,78],[40,72],[28,58],[18,46],[84,66],[48,18],[58,42],[34,84]];
+  var qPrecio = cliente.from("vista_precios_publicos").select("cultivo,variedad,municipio,fecha,precio_promedio_kg,reportes").order("fecha", { ascending: false }).limit(20);
+  var qUsuarios = cliente.from("usuarios").select("id_usuario", { count: "exact", head: true });
+  var qPuntos = cliente.from("puntos_captura").select("id_punto", { count: "exact", head: true });
+  var qActivos = cliente.from("puntos_captura").select("id_punto", { count: "exact", head: true }).eq("activo", true);
+  var qRevision = cliente.from("reportes_precio").select("id", { count: "exact", head: true }).eq("estado", "en_revision");
+  Promise.all([qPrecio, qUsuarios, qPuntos, qActivos, qRevision]).then(function(rs){
+    var filas = (!rs[0].error && rs[0].data) ? rs[0].data : [];
+    var fila = null;
+    for (var i = 0; i < filas.length; i++) {
+      if (String(filas[i].municipio || "").indexOf("Mart") === 0) { fila = filas[i]; break; }
+    }
+    if (!fila && filas.length) fila = filas[0];
+    if (fila) {
+      var nombre = String(fila.cultivo || "") + (fila.variedad ? " " + fila.variedad : "");
+      $("mandoCultivo").textContent = nombre.trim() || "Precio municipal";
+      $("mandoPrecio").innerHTML = "$" + Number(fila.precio_promedio_kg).toFixed(2) + "<small>/kg</small>";
+      var f = String(fila.fecha || "").slice(0, 10).split("-");
+      var fechaTxt = (f.length === 3) ? new Date(Number(f[0]), Number(f[1]) - 1, Number(f[2])).toLocaleDateString("es-MX", { day: "numeric", month: "short" }) : String(fila.fecha || "");
+      $("mandoFecha").textContent = fechaTxt + " · " + fila.reportes + " reportes aprobados";
+      $("mandoEstado").textContent = "Datos en vivo";
+    } else {
+      $("mandoCultivo").textContent = "Sin precio publicado";
+      $("mandoPrecio").textContent = "–";
+      $("mandoFecha").textContent = "Aún no hay promedio municipal publicado";
+      $("mandoEstado").textContent = "Sin precio publicado";
+    }
+    var nU = rs[1].error ? null : rs[1].count;
+    var nP = rs[2].error ? null : rs[2].count;
+    var nA = rs[3].error ? null : rs[3].count;
+    var nR = rs[4].error ? null : rs[4].count;
+    $("mandoUsuarios").textContent = (nU == null) ? "–" : String(nU);
+    $("mandoPuntos").textContent = (nP == null || nA == null) ? "–" : (nP + " · " + nA + " activos");
+    $("mandoRevision").textContent = (nR == null) ? "humana, en cola" : ("humana, " + nR + " en cola");
+    var dots = "", total = Math.min(nA || 0, pos.length);
+    for (var d = 0; d < total; d++) dots += '<span class="mando-dot" style="left:' + pos[d][0] + '%;top:' + pos[d][1] + '%"></span>';
+    $("mandoDots").innerHTML = dots;
+  }).catch(function(){
+    $("mandoEstado").textContent = "No se pudieron cargar los datos";
+  });
 }
 
 /* ---------- Conteos vivos + saludo de Simón ---------- */
