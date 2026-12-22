@@ -588,6 +588,18 @@ table td,table th{font-variant-numeric:tabular-nums}
         <div id="mapaPuntos" aria-label="Mapa de puntos de captura"></div>
         <p class="sub" id="mapaPuntosNota" style="margin-top:8px"></p>
         <div id="puntosError" class="aviso error hidden"></div>
+        <div class="fila-flex" style="margin:12px 0">
+          <input class="campo crece" type="search" id="buscarPunto" placeholder="Buscar por nombre…" aria-label="Buscar punto por nombre">
+          <select class="campo" id="filtroEstadoPunto" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="activo">Activo</option>
+            <option value="revocado">Revocado</option>
+          </select>
+          <select class="campo" id="filtroMunicipioPunto" aria-label="Filtrar por municipio">
+            <option value="">Todos los municipios</option>
+          </select>
+          <button class="btn small ghost" type="button" id="limpiarFiltrosPunto">Limpiar</button>
+        </div>
         <div id="puntosLista"><p class="vacio">Cargando puntos…</p></div>
       </div>
     </section>
@@ -757,7 +769,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.10 buscador animado illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.11 filtros en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -2094,29 +2106,69 @@ function cargarPuntos(){
     mostrarError("puntosError", "No se pudieron cargar los puntos. Revisa tu conexión e inténtalo de nuevo." + (e && e.message ? " (" + e.message + ")" : ""));
   });
 }
+function puntosFiltrados(){
+  var busca = (($("buscarPunto") && $("buscarPunto").value) || "").trim().toLowerCase();
+  var estado = ($("filtroEstadoPunto") && $("filtroEstadoPunto").value) || "";
+  var municipio = ($("filtroMunicipioPunto") && $("filtroMunicipioPunto").value) || "";
+  return puntosCache.filter(function(p){
+    if (estado === "activo" && !p.activo) return false;
+    if (estado === "revocado" && p.activo) return false;
+    if (municipio && String(p.municipio || "") !== municipio) return false;
+    if (busca && String(p.nombre || "").toLowerCase().indexOf(busca) === -1 &&
+        String(p.municipio || "").toLowerCase().indexOf(busca) === -1) return false;
+    return true;
+  });
+}
+function poblarMunicipiosPunto(){
+  var sel = $("filtroMunicipioPunto");
+  if (!sel) return;
+  var actual = sel.value || "";
+  var vistos = {}, municipios = [];
+  puntosCache.forEach(function(p){
+    var m = String(p.municipio || "").trim();
+    if (m && !vistos[m]) { vistos[m] = true; municipios.push(m); }
+  });
+  municipios.sort(function(a,b){ return a.localeCompare(b, "es"); });
+  sel.innerHTML = '<option value="">Todos los municipios</option>' +
+    municipios.map(function(m){ return '<option value="' + esc(m) + '">' + esc(m) + '</option>'; }).join("");
+  sel.value = vistos[actual] ? actual : "";
+}
 function renderPuntos(){
   var box = $("puntosLista");
+  if (!box) return;
+  poblarMunicipiosPunto();
   if (!puntosCache.length) { box.innerHTML = '<p class="vacio">Todavía no hay puntos de captura.</p>'; return; }
   var activos = puntosCache.filter(function(p){ return p.activo; }).length;
-  box.innerHTML = '<p class="sub">' + puntosCache.length + ' puntos en total · ' + activos + ' activos · ' + (puntosCache.length - activos) + ' revocados.</p>' +
-    '<div class="tabla-scroll"><table><thead><tr><th>Punto</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
-    puntosCache.map(function(p){
-      var sinGPS = (p.latitud == null || p.longitud == null);
-      var gps = sinGPS ? '<span class="marca-raro">Sin GPS</span>' : Number(p.latitud).toFixed(6) + ", " + Number(p.longitud).toFixed(6);
-      var s = puntosStats[p.id_punto] || { total: 0, ultimo: null };
-      var acc = '<button class="btn small" type="button" data-punto="editar" data-id="' + esc(p.id_punto) + '">Editar</button> ';
-      acc += p.activo
-        ? '<button class="btn small" type="button" data-punto="revocar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Revocar</button> '
-        : '<button class="btn small" type="button" data-punto="reactivar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Reactivar</button> ';
-      acc += '<button class="btn small danger" type="button" data-punto="eliminar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Eliminar</button>';
-      return '<tr><td><b>' + esc(p.nombre || "Sin nombre") + '</b></td>' +
-        '<td>' + esc(p.municipio || "–") + '</td>' +
-        '<td class="num" style="font-size:12px">' + gps + '</td>' +
-        '<td>' + s.total + ' total<br><span style="color:var(--muted)">Último: ' + (s.ultimo ? haceTexto(s.ultimo) : "nunca") + '</span></td>' +
-        '<td><span class="tag ' + (p.activo ? "verde" : "rojo") + '">' + (p.activo ? "Activo" : "Revocado") + '</span></td>' +
-        '<td>' + acc + '</td></tr>';
-    }).join("") + '</tbody></table></div>';
+  var lista = puntosFiltrados();
+  box.innerHTML = '<p class="sub">' + puntosCache.length + ' puntos en total · ' + activos + ' activos · ' + (puntosCache.length - activos) + ' revocados · mostrando ' + lista.length + ' de ' + puntosCache.length + '.</p>' +
+    (lista.length
+      ? '<div class="tabla-scroll"><table><thead><tr><th>Punto</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
+        lista.map(function(p){
+          var sinGPS = (p.latitud == null || p.longitud == null);
+          var gps = sinGPS ? '<span class="marca-raro">Sin GPS</span>' : Number(p.latitud).toFixed(6) + ", " + Number(p.longitud).toFixed(6);
+          var st = puntosStats[p.id_punto] || { total: 0, ultimo: null };
+          var acc = '<button class="btn small" type="button" data-punto="editar" data-id="' + esc(p.id_punto) + '">Editar</button> ';
+          acc += p.activo
+            ? '<button class="btn small" type="button" data-punto="revocar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Revocar</button> '
+            : '<button class="btn small" type="button" data-punto="reactivar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Reactivar</button> ';
+          acc += '<button class="btn small danger" type="button" data-punto="eliminar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Eliminar</button>';
+          return '<tr><td><b>' + esc(p.nombre || "Sin nombre") + '</b></td>' +
+            '<td>' + esc(p.municipio || "–") + '</td>' +
+            '<td class="num" style="font-size:12px">' + gps + '</td>' +
+            '<td>' + st.total + ' total<br><span style="color:var(--muted)">Último: ' + (st.ultimo ? haceTexto(st.ultimo) : "nunca") + '</span></td>' +
+            '<td><span class="tag ' + (p.activo ? "verde" : "rojo") + '">' + (p.activo ? "Activo" : "Revocado") + '</span></td>' +
+            '<td>' + acc + '</td></tr>';
+        }).join("") + '</tbody></table></div>'
+      : '<p class="vacio">Ningún punto coincide con la búsqueda o los filtros. Pulsa Limpiar para ver todos.</p>');
 }
+function aplicarFiltrosPunto(){ renderPuntos(); pintarMapaPuntos(); }
+$("buscarPunto").addEventListener("input", aplicarFiltrosPunto);
+$("filtroEstadoPunto").addEventListener("change", aplicarFiltrosPunto);
+$("filtroMunicipioPunto").addEventListener("change", aplicarFiltrosPunto);
+$("limpiarFiltrosPunto").addEventListener("click", function(){
+  $("buscarPunto").value = ""; $("filtroEstadoPunto").value = ""; $("filtroMunicipioPunto").value = "";
+  aplicarFiltrosPunto();
+});
 function cargarLeaflet(){
   if (window.L) return Promise.resolve(window.L);
   if (leafletCargando) return leafletCargando;
@@ -2136,10 +2188,11 @@ function cargarLeaflet(){
 function pintarMapaPuntos(){
   var caja = $("mapaPuntos"), nota = $("mapaPuntosNota");
   if (!caja || seccionActual !== "puntos") return;
-  var conGPS = puntosCache.filter(function(p){ return p.latitud != null && p.longitud != null; });
+  var conGPS = puntosFiltrados().filter(function(p){ return p.latitud != null && p.longitud != null; });
   if (!conGPS.length) {
-    caja.innerHTML = '<p class="vacio">Ningún punto tiene GPS todavía para dibujar el mapa.</p>';
-    if (nota) nota.textContent = "";
+    if (mapaPuntosObj && mapaPuntosObj._capaPines) mapaPuntosObj._capaPines.clearLayers();
+    else caja.innerHTML = '<p class="vacio">Ningún punto con GPS coincide con los filtros.</p>';
+    if (nota) nota.textContent = "Ningún punto con GPS coincide con los filtros.";
     return;
   }
   cargarLeaflet().then(function(L){
@@ -2163,7 +2216,7 @@ function pintarMapaPuntos(){
         "<br>Último: " + (s.ultimo ? haceTexto(s.ultimo) : "nunca"));
       limites.push([Number(p.latitud), Number(p.longitud)]);
     });
-    if (limites.length > 1) mapaPuntosObj.fitBounds(limites, { padding: [30, 30] });
+    if (limites.length > 1) mapaPuntosObj.fitBounds(limites, { padding: [30, 30] }); else if (limites.length === 1) mapaPuntosObj.setView(limites[0], 13);
     setTimeout(function(){ mapaPuntosObj.invalidateSize(); }, 80);
     if (nota) nota.textContent = conGPS.length + " punto(s) con GPS en el mapa (verde activo, rojo revocado). Toca un pin para ver su actividad.";
   }).catch(function(){
