@@ -147,6 +147,8 @@ input.campo,select.campo{background:var(--inner);color:var(--text);border:1px so
 .mini-mapa .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-14px 0 0 -8px;background:var(--rojo);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 #mapaPuntos,#mapaHoy{height:340px;border-radius:8px;border:1px solid var(--border);background:var(--inner);z-index:1}
 .tabla-scroll{overflow-x:auto}
+.puntos-scroll{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:8px;scrollbar-gutter:stable}
+.puntos-scroll thead th{position:sticky;top:0;background:var(--card);z-index:2}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,380px)}
 .toast{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--verde);border-radius:8px;padding:12px 14px;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .toast.error{border-left-color:var(--rojo)}
@@ -769,7 +771,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.11 filtros en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -2142,7 +2144,7 @@ function renderPuntos(){
   var lista = puntosFiltrados();
   box.innerHTML = '<p class="sub">' + puntosCache.length + ' puntos en total · ' + activos + ' activos · ' + (puntosCache.length - activos) + ' revocados · mostrando ' + lista.length + ' de ' + puntosCache.length + '.</p>' +
     (lista.length
-      ? '<div class="tabla-scroll"><table><thead><tr><th>Punto</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
+      ? '<div class="tabla-scroll puntos-scroll" tabindex="0" aria-label="Registro de puntos de captura con desplazamiento"><table><thead><tr><th>Punto</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
         lista.map(function(p){
           var sinGPS = (p.latitud == null || p.longitud == null);
           var gps = sinGPS ? '<span class="marca-raro">Sin GPS</span>' : Number(p.latitud).toFixed(6) + ", " + Number(p.longitud).toFixed(6);
