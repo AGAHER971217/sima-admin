@@ -838,7 +838,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.14 radio y nombre editables por punto · v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -2211,7 +2211,12 @@ $("usuariosLista").addEventListener("change", function(e){
 function cargarPuntos(){
   mostrarError("puntosError", null);
   return Promise.all([
-    cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo").order("nombre"),
+    cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo,radio_m").order("nombre")
+      .then(function(r){ /* respaldo mientras no exista radio_m en base */
+        return (r.error && /radio_m/.test(r.error.message||""))
+          ? cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo").order("nombre")
+          : r;
+      }),
     cargarStatsPuntos()
   ]).then(function(rs){
     if (rs[0].error) throw rs[0].error;
@@ -2258,7 +2263,7 @@ function renderPuntos(){
   var lista = puntosFiltrados();
   box.innerHTML = '<p class="sub">' + puntosCache.length + ' puntos en total · ' + activos + ' activos · ' + (puntosCache.length - activos) + ' revocados · mostrando ' + lista.length + ' de ' + puntosCache.length + '.</p>' +
     (lista.length
-      ? '<div class="tabla-scroll puntos-scroll" tabindex="0" aria-label="Registro de puntos de captura con desplazamiento"><table><thead><tr><th>Punto</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
+      ? '<div class="tabla-scroll puntos-scroll" tabindex="0" aria-label="Registro de puntos de captura con desplazamiento"><table><thead><tr><th>Punto</th><th>Radio</th><th>Municipio</th><th>GPS</th><th>Reportes</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
         lista.map(function(p){
           var sinGPS = (p.latitud == null || p.longitud == null);
           var gps = sinGPS ? '<span class="marca-raro">Sin GPS</span>' : Number(p.latitud).toFixed(6) + ", " + Number(p.longitud).toFixed(6);
@@ -2268,7 +2273,10 @@ function renderPuntos(){
             ? '<button class="btn small" type="button" data-punto="revocar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Revocar</button> '
             : '<button class="btn small" type="button" data-punto="reactivar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Reactivar</button> ';
           acc += '<button class="btn small danger" type="button" data-punto="eliminar" data-id="' + esc(p.id_punto) + '" data-nombre="' + esc(p.nombre || "") + '">Eliminar</button>';
+          var radioP = (p.radio_m != null && Number(p.radio_m) > 0) ? Number(p.radio_m)
+            : (/san manuel/i.test(p.nombre || "") ? 500 : 200);
           return '<tr><td><b>' + esc(p.nombre || "Sin nombre") + '</b></td>' +
+            '<td class="num"><b>' + radioP + ' m</b></td>' +
             '<td>' + esc(p.municipio || "–") + '</td>' +
             '<td class="num" style="font-size:12px">' + gps + '</td>' +
             '<td>' + st.total + ' total<br><span style="color:var(--muted)">Último: ' + (st.ultimo ? haceTexto(st.ultimo) : "nunca") + '</span></td>' +
@@ -2324,11 +2332,17 @@ function pintarMapaPuntos(){
     var limites = [];
     conGPS.forEach(function(p){
       var s = puntosStats[p.id_punto] || { total: 0, ultimo: null };
+      var radioMapa = (p.radio_m != null && Number(p.radio_m) > 0) ? Number(p.radio_m)
+        : (/san manuel/i.test(p.nombre || "") ? 500 : 200);
+      L.circle([Number(p.latitud), Number(p.longitud)], {
+        radius: radioMapa, color: radioMapa >= 500 ? "#D97706" : "#175C33", weight: 1.6,
+        fillColor: radioMapa >= 500 ? "#D97706" : "#175C33", fillOpacity: 0.07, interactive: false
+      }).addTo(capa);
       L.circleMarker([Number(p.latitud), Number(p.longitud)], {
         radius: 9, color: "#ffffff", weight: 2,
         fillColor: p.activo ? "#22C55E" : "#EF4444", fillOpacity: 0.9
       }).addTo(capa).bindPopup("<b>" + esc(p.nombre || "Punto") + "</b><br>" + esc(p.municipio || "") +
-        "<br>" + (p.activo ? "Activo" : "Revocado") + " · " + s.total + " reporte(s)" +
+        "<br>Radio: " + radioMapa + " m<br>" + (p.activo ? "Activo" : "Revocado") + " · " + s.total + " reporte(s)" +
         "<br>Último: " + (s.ultimo ? haceTexto(s.ultimo) : "nunca"));
       limites.push([Number(p.latitud), Number(p.longitud)]);
     });
@@ -2343,12 +2357,18 @@ function pintarMapaPuntos(){
 function editarPunto(p){
   var fondo = $("modalFondo");
   $("modalTitulo").textContent = "Editar punto";
-  $("modalTexto").innerHTML = "Corrige el nombre y el GPS. El cambio se guarda en la base y sale en la lista, el mapa y al reportar.";
+  $("modalTexto").innerHTML = "Corrige el nombre, el radio y el GPS. Nomás lo que corresponda: punto chico o cercano, radio chico para que no se apile con el de al lado. Se guarda en la base y sale en la app.";
   $("modalExtra").innerHTML =
     '<label style="display:block;margin-top:12px">Nombre<br><input class="campo" style="width:100%" id="edNombre" value="' + esc(p.nombre || "") + '"></label>' +
     '<div class="fila-flex" style="margin-top:10px">' +
     '<label style="flex:1">Latitud<br><input class="campo" style="width:100%" id="edLat" inputmode="decimal" value="' + esc(p.latitud == null ? "" : p.latitud) + '" placeholder="20.060000"></label>' +
     '<label style="flex:1">Longitud<br><input class="campo" style="width:100%" id="edLng" inputmode="decimal" value="' + esc(p.longitud == null ? "" : p.longitud) + '" placeholder="-97.055000"></label></div>' +
+    '<label style="display:block;margin-top:12px">Radio del punto (metros)<br>' +
+    '<input class="campo" style="width:100%" id="edRadio" type="number" min="25" max="2000" step="25" inputmode="numeric" value="' +
+    esc((p.radio_m != null && Number(p.radio_m) > 0) ? Number(p.radio_m) : (/san manuel/i.test(p.nombre || "") ? 500 : 200)) + '"></label>' +
+    '<input style="width:100%;margin-top:8px" id="edRadioRango" type="range" min="25" max="1000" step="25" value="' +
+    esc(Math.min(1000, (p.radio_m != null && Number(p.radio_m) > 0) ? Number(p.radio_m) : (/san manuel/i.test(p.nombre || "") ? 500 : 200))) + '">' +
+    '<p class="sub" id="edRadioAviso" style="margin-top:8px"></p>' +
     '<p class="sub" style="margin-top:10px">Municipio según GPS: <b id="edMunicipio">' + esc(municipioDe(p.latitud, p.longitud)) + '</b></p>';
   var ok = $("modalOk"), no = $("modalCancelar");
   ok.textContent = "Guardar cambios";
@@ -2359,6 +2379,27 @@ function editarPunto(p){
   }
   $("edLat").addEventListener("input", refrescarMunicipio);
   $("edLng").addEventListener("input", refrescarMunicipio);
+  function avisoRadio(){
+    var r = parseInt($("edRadio").value, 10), lat0 = parseFloat($("edLat").value), lng0 = parseFloat($("edLng").value);
+    var aviso = $("edRadioAviso");
+    if (!aviso) return;
+    if (isNaN(r)) { aviso.textContent = ""; return; }
+    var choque = null;
+    puntosCache.forEach(function(o){
+      if (String(o.id_punto) === String(p.id_punto) || !o.activo || o.latitud == null || isNaN(lat0)) return;
+      var ro = (o.radio_m != null && Number(o.radio_m) > 0) ? Number(o.radio_m) : (/san manuel/i.test(o.nombre || "") ? 500 : 200);
+      var d = haversineM(lat0, lng0, Number(o.latitud), Number(o.longitud));
+      if (d < r + ro && (!choque || d < choque.d)) choque = { nombre: o.nombre, d: Math.round(d), ro: ro };
+    });
+    aviso.innerHTML = choque
+      ? '⚠ Con ' + r + ' m se apila con «' + esc(choque.nombre || "") + '» (a ' + choque.d + ' m, radio ' + choque.ro + ' m). Baja el radio si ese punto es chico.'
+      : '✓ Con ' + r + ' m no se apila con ningún punto activo cercano.';
+  }
+  $("edRadio").addEventListener("input", function(){ $("edRadioRango").value = Math.min(1000, parseInt($("edRadio").value,10) || 25); avisoRadio(); });
+  $("edRadioRango").addEventListener("input", function(){ $("edRadio").value = $("edRadioRango").value; avisoRadio(); });
+  $("edLat").addEventListener("input", avisoRadio);
+  $("edLng").addEventListener("input", avisoRadio);
+  avisoRadio();
   function cerrar(){ fondo.classList.add("hidden"); ok.onclick = null; no.onclick = null; fondo.onclick = null; }
   no.onclick = cerrar;
   fondo.onclick = function(e){ if (e.target === fondo) cerrar(); };
@@ -2370,17 +2411,38 @@ function editarPunto(p){
       toast("Escribe una latitud y longitud válidas, como 20.060000 y -97.055000.", "error");
       return;
     }
+    var radio = parseInt($("edRadio").value, 10);
+    if (isNaN(radio) || radio < 25 || radio > 2000) {
+      toast("El radio va de 25 a 2000 metros. Pon nomás lo que corresponda a ese punto.", "error");
+      return;
+    }
     ok.disabled = true;
+    var datos = { nombre: nombre, latitud: lat, longitud: lng, municipio: municipioDe(lat, lng), radio_m: radio };
     cliente.from("puntos_captura")
-      .update({ nombre: nombre, latitud: lat, longitud: lng, municipio: municipioDe(lat, lng) })
+      .update(datos)
       .eq("id_punto", p.id_punto).select("id_punto")
+      .then(function(r){
+        if (r.error && /radio_m/.test(r.error.message || "")) {
+          /* Base aún sin columna radio_m: guarda nombre/GPS y avisa honesto. */
+          delete datos.radio_m;
+          return cliente.from("puntos_captura").update(datos)
+            .eq("id_punto", p.id_punto).select("id_punto")
+            .then(function(r2){
+              if (r2.error) throw r2.error;
+              return { data: r2.data, sinColumnaRadio: true };
+            });
+        }
+        return r;
+      })
       .then(function(r){
         ok.disabled = false;
         if (r.error) throw r.error;
         if (!r.data || !r.data.length)
           throw new Error("La base no aceptó el cambio (permiso denegado). El punto quedó como estaba; avísale al administrador del sistema.");
         cerrar();
-        toast("Punto actualizado: " + nombre + " ya sale con su GPS corregido.");
+        toast(r.sinColumnaRadio
+          ? "Nombre y GPS guardados. El radio aún no: falta correr el SQL de radio_m en Supabase."
+          : "Punto actualizado: " + nombre + " · radio " + radio + " m. Ya sale así en la app.");
         cargado.panel = false;
         cargarPuntos();
       })
