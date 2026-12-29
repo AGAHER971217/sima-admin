@@ -400,12 +400,12 @@ html[data-theme="claro"] .chip b{color:#0F766E}
 table td,table th{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.kpi{transition:none}.kpi:hover{transform:none}}
 
-/* ===== v3.15 Pulso nacional (29 dic 2026) ===== */
+/* ===== v3.15 Pulso nacional (29 dic 2026) · v3.16 etiquetas separadas ===== */
 .pulso-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 @media(max-width:900px){.pulso-grid{grid-template-columns:1fr}}
 .pulso-mapa{position:relative;min-height:340px;border-radius:18px;background:radial-gradient(circle at 62% 58%,rgba(34,197,94,.22),transparent 34%),linear-gradient(160deg,#0d1b2e,#10263d);overflow:hidden;border:1px solid var(--border)}
-.pulso-zona{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:11px;font-weight:700;color:#dbeafe}
-.pulso-zona i{display:block;width:14px;height:14px;margin:0 auto 3px;border-radius:50%;background:#64748b;box-shadow:0 0 0 6px rgba(100,116,139,.18)}
+.pulso-zona{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:9.5px;line-height:1.15;font-weight:700;color:#dbeafe;white-space:nowrap;background:rgba(8,18,34,.55);padding:2px 5px 3px;border-radius:999px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pulso-zona i{display:block;width:10px;height:10px;margin:0 auto 2px;border-radius:50%;background:#64748b;box-shadow:0 0 0 4px rgba(100,116,139,.18)}
 .pulso-zona.activa{color:#fff}.pulso-zona.activa i{background:#22c55e;animation:pulsoLat 1.6s infinite}
 @keyframes pulsoLat{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}100%{box-shadow:0 0 0 18px rgba(34,197,94,0)}}
 .pulso-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
@@ -414,6 +414,7 @@ table td,table th{font-variant-numeric:tabular-nums}
 .pulso-banda{height:18px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#22c55e 25%,#22c55e 75%,#f59e0b);position:relative;margin:10px 0}
 .pulso-banda span{position:absolute;top:-4px;width:4px;height:26px;background:#fff;border-radius:2px}
 .ambar{color:#f59e0b;font-weight:800}
+@media(max-width:760px){.pulso-mapa{min-height:400px}.pulso-zona{font-size:9px;padding:2px 4px 3px}.pulso-zona i{width:9px;height:9px}}
 </style>
 
 <style id="identidad37">
@@ -642,7 +643,7 @@ table td,table th{font-variant-numeric:tabular-nums}
           <div class="pulso-kpi"><span class="sub">Semáforo</span><b id="pulsoSemaforo">–</b><span>solo aprobados</span></div>
         </div>
         <div class="pulso-grid">
-          <div class="pulso-mapa" id="pulsoMapa" aria-label="Mapa esquemático de zonas citrícolas de México"></div>
+          <div><div class="pulso-mapa" id="pulsoMapa" aria-label="Mapa esquemático de zonas citrícolas de México"></div><p class="sub" style="margin:6px 2px 0">● verde = piloto activo (Martínez) · ● gris = zona de referencia</p></div>
           <div>
             <h3>Tendencia simultánea</h3>
             <p class="sub" id="pulsoTendencia">Cargando reportes aprobados…</p>
@@ -882,7 +883,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.15 Pulso nacional · v3.14 radio y nombre editables por punto · v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por punto · v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1344,11 +1345,11 @@ function cargarMando(){
 }
 
 
-/* ---------- Pulso nacional v3.15: real Martínez, resto referencia ---------- */
+/* ---------- Pulso nacional v3.15/v3.16 etiquetas: real Martínez, resto referencia ---------- */
 function cargarPulso(){
   if (!cliente || !simaUsuario) return;
-  var zonas=[["Veracruz · Martínez",63,58,1],["Veracruz · Álamo",61,50,0],["Colima",34,62,0],["Michoacán",42,64,0],["Tamaulipas",58,34,0],["Yucatán",86,52,0],["San Luis Potosí",52,46,0],["Nuevo León",52,28,0],["Oaxaca",58,74,0],["Puebla",56,62,0],["Tabasco",72,66,0],["Chiapas",72,80,0]];
-  $("pulsoMapa").innerHTML=zonas.map(function(z){return '<div class="pulso-zona'+(z[3]?' activa':'')+'" style="left:'+z[1]+'%;top:'+z[2]+'%"><i></i>'+z[0]+(z[3]?'<br>piloto activo':'<br>referencia')+'</div>';}).join("");
+  var zonas=[["Martínez, Ver.",72,61,1],["Álamo, Ver.",71,48,0],["Colima",29,58,0],["Michoacán",39,71,0],["Tamaulipas",63,31,0],["Yucatán",87,38,0],["San Luis Potosí",45,41,0],["Nuevo León",54,20,0],["Oaxaca",56,81,0],["Puebla",50,62,0],["Tabasco",80,72,0],["Chiapas",74,86,0]];
+  $("pulsoMapa").innerHTML=zonas.map(function(z){return '<div class="pulso-zona'+(z[3]?' activa':'')+'" style="left:'+z[1]+'%;top:'+z[2]+'%"><i></i>'+z[0]+'</div>';}).join("");
   var qPrecio=cliente.from("vista_precios_publicos").select("cultivo,variedad,municipio,fecha,precio_promedio_kg,reportes").order("fecha",{ascending:false}).limit(20);
   var qRep=cliente.from("reportes_precio").select("precio_kg,fecha_corte,created_at,estado").eq("estado","aprobado").gt("precio_kg",0).order("created_at",{ascending:false}).limit(500);
   Promise.all([qPrecio,qRep]).then(function(rs){
