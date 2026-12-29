@@ -415,6 +415,13 @@ table td,table th{font-variant-numeric:tabular-nums}
 .pulso-banda span{position:absolute;top:-4px;width:4px;height:26px;background:#fff;border-radius:2px}
 .ambar{color:#f59e0b;font-weight:800}
 @media(max-width:760px){.pulso-mapa{min-height:400px}.pulso-zona{font-size:9px;padding:2px 4px 3px}.pulso-zona i{width:9px;height:9px}}
+/* v3.17 mapa real Pulso nacional */
+#pulsoLeaflet{height:420px;border-radius:18px;z-index:0;background:#0d1b2e}
+@media(max-width:760px){#pulsoLeaflet{height:400px}}
+.pulso-lbl{background:rgba(8,18,34,.88)!important;border:0!important;box-shadow:0 1px 4px rgba(0,0,0,.45)!important;color:#dbeafe!important;font-size:9.5px!important;font-weight:800!important;line-height:1.1!important;padding:2px 6px!important;border-radius:999px!important;white-space:nowrap}
+.pulso-lbl:before{display:none!important}
+.pulso-lbl.pilot{background:#147A3A!important;color:#fff!important;font-size:10.5px!important}
+.pulso-pulse{width:26px;height:26px;border-radius:50%;background:#22c55e;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;animation:pulsoLat 1.6s infinite}
 </style>
 
 <style id="identidad37">
@@ -501,7 +508,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" data-sec="pulso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Pulso nacional</button>
     <button type="button" data-sec="verif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verificar <span class="n" id="navVerif">–</span></button>
     <button type="button" data-sec="usuarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuarios y roles</button>
-    <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Puntos</button>
+    <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Centros de acopio</button>
     <button type="button" data-sec="sug"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/></svg>Sugerencias <span class="n" id="navSug">–</span></button>
     <button type="button" data-sec="analisis"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Análisis</button>
     <button type="button" data-sec="mov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Movimientos</button>
@@ -518,7 +525,7 @@ table td,table th{font-variant-numeric:tabular-nums}
       </div>
       <div class="kpis">
         <button type="button" class="kpi glass" data-ir="usuarios"><div class="v olivo" id="kpiUsuarios">–</div><div class="l">Usuarios registrados</div></button>
-        <button type="button" class="kpi glass" data-ir="puntos"><div class="v naranja" id="kpiPuntos">–</div><div class="l">Puntos de captura activos</div></button>
+        <button type="button" class="kpi glass" data-ir="puntos"><div class="v naranja" id="kpiPuntos">–</div><div class="l">Centros de acopio activos</div></button>
         <button type="button" class="kpi glass" data-ir="verif"><div class="v ambar" id="kpiRevision">–</div><div class="l">Reportes en revisión</div></button>
         <button type="button" class="kpi glass" data-ir="mov"><div class="v rojo" id="kpiPublicados">–</div><div class="l">Precios publicados</div></button>
         <button type="button" class="kpi glass" data-ir="sug"><div class="v" id="kpiSugerencias">–</div><div class="l">Sugerencias por revisar</div></button>
@@ -584,10 +591,10 @@ table td,table th{font-variant-numeric:tabular-nums}
         <div id="pubResumen"><p class="vacio">Cargando datos en vivo…</p></div>
       </div>
       <div class="card">
-        <h2>Puntos dormidos</h2>
-        <p class="sub">Puntos activos sin reportes en los últimos 7 días. Ahí se muere la red sin que se note.</p>
+        <h2>Centros de acopio dormidos</h2>
+        <p class="sub">Centros de acopio activos sin reportes en los últimos 7 días. Ahí se muere la red sin que se note.</p>
         <div id="puntosDormidos"><p class="vacio">Cargando datos en vivo…</p></div>
-        <button class="btn" type="button" data-ir="puntos">Ir a Puntos</button>
+        <button class="btn" type="button" data-ir="puntos">Ir a Centros de acopio</button>
         <button class="btn" type="button" data-ir="verif">Ir a Verificación</button>
       </div>
     </section>
@@ -605,7 +612,7 @@ table td,table th{font-variant-numeric:tabular-nums}
             <div class="mando-precio" id="mandoPrecio">–</div>
             <div id="mandoFecha">Cargando…</div>
             <div class="mando-dim">Promedio municipal, sin exponer a nadie</div>
-            <div class="mando-row"><span class="mando-lbl">Puntos</span><b id="mandoPuntos">–</b></div>
+            <div class="mando-row"><span class="mando-lbl">Centros de acopio</span><b id="mandoPuntos">–</b></div>
             <div class="mando-row"><span class="mando-lbl">Usuarios</span><b id="mandoUsuarios">–</b></div>
             <div class="mando-row"><span class="mando-lbl">Verificación</span><b id="mandoRevision">humana, en cola</b></div>
             <div class="mando-row"><span class="mando-lbl">Meta real</span><b>30–100 / día</b></div>
@@ -614,7 +621,7 @@ table td,table th{font-variant-numeric:tabular-nums}
             <div class="mando-rings"></div>
             <div id="mandoDots"></div>
             <span class="mando-chip" style="left:8%;top:18%">San Manuel</span>
-            <span class="mando-chip" style="right:4%;top:28%">Puntos de acopio</span>
+            <span class="mando-chip" style="right:4%;top:28%">Centros de acopio</span>
             <span class="mando-chip" style="left:12%;bottom:14%">Reportes con foto + GPS</span>
             <span class="mando-chip" style="right:8%;bottom:20%">Precio del día</span>
             <div class="mando-centro"><div class="mando-punto"></div><b>MARTÍNEZ</b></div>
@@ -643,7 +650,7 @@ table td,table th{font-variant-numeric:tabular-nums}
           <div class="pulso-kpi"><span class="sub">Semáforo</span><b id="pulsoSemaforo">–</b><span>solo aprobados</span></div>
         </div>
         <div class="pulso-grid">
-          <div><div class="pulso-mapa" id="pulsoMapa" aria-label="Mapa esquemático de zonas citrícolas de México"></div><p class="sub" style="margin:6px 2px 0">● verde = piloto activo (Martínez) · ● gris = zona de referencia</p></div>
+          <div><div class="pulso-mapa" id="pulsoMapa" aria-label="Mapa real de México con las zonas citrícolas"></div><p class="sub" style="margin:6px 2px 0">● verde = piloto activo (Martínez) · ● gris = zona de referencia</p></div>
           <div>
             <h3>Tendencia simultánea</h3>
             <p class="sub" id="pulsoTendencia">Cargando reportes aprobados…</p>
@@ -695,9 +702,9 @@ table td,table th{font-variant-numeric:tabular-nums}
 
     <section class="sec" id="sec-puntos">
       <div class="card">
-        <h2>Puntos de captura</h2>
-        <p class="sub">Puntos donde se reportan precios. <b>Editar</b> corrige nombre y GPS desde aquí. <b>Revocar</b> quita el punto de la lista y del mapa sin borrarlo (se puede reactivar). <b>Eliminar</b> solo funciona si el punto no tiene reportes.</p>
-        <div id="mapaPuntos" aria-label="Mapa de puntos de captura"></div>
+        <h2>Centros de acopio</h2>
+        <p class="sub">Centros de acopio donde se reportan precios. <b>Editar</b> corrige nombre y GPS desde aquí. <b>Revocar</b> quita el punto de la lista y del mapa sin borrarlo (se puede reactivar). <b>Eliminar</b> solo funciona si el punto no tiene reportes.</p>
+        <div id="mapaPuntos" aria-label="Mapa de centros de acopio"></div>
         <p class="sub" id="mapaPuntosNota" style="margin-top:8px"></p>
         <div id="puntosError" class="aviso error hidden"></div>
         <div class="fila-flex" style="margin:12px 0">
@@ -718,8 +725,8 @@ table td,table th{font-variant-numeric:tabular-nums}
 
     <section class="sec" id="sec-sug">
       <div class="card">
-        <h2>Sugerencias de puntos</h2>
-        <p class="sub">Puntos nuevos que la gente sugirió desde la app. Primero se <b>verifica en campo</b> (nombre y GPS confirmados) y solo después se <b>activa</b>: al activar, el punto entra al catálogo oficial. <b>Descartar</b> quita la sugerencia de la lista. Puedes seleccionar varias y descartarlas en lote.</p>
+        <h2>Sugerencias de centros de acopio</h2>
+        <p class="sub">Centros de acopio nuevos que la gente sugirió desde la app. Primero se <b>verifica en campo</b> (nombre y GPS confirmados) y solo después se <b>activa</b>: al activar, el centro de acopio entra al catálogo oficial. <b>Descartar</b> quita la sugerencia de la lista. Puedes seleccionar varias y descartarlas en lote.</p>
         <div id="sugError" class="aviso error hidden"></div>
         <div class="barra-lote" id="sugBarraLote">
           <b id="sugLoteTexto">0 seleccionadas</b>
@@ -815,7 +822,7 @@ table td,table th{font-variant-numeric:tabular-nums}
           <button class="btn" type="button" id="csvUsuarios">Usuarios y roles</button>
           <button class="btn" type="button" id="csvVerif">Verificaciones</button>
           <button class="btn" type="button" id="csvReportes">Reportes</button>
-          <button class="btn" type="button" id="csvPuntos">Puntos</button>
+          <button class="btn" type="button" id="csvPuntos">Centros de acopio</button>
           <button class="btn" type="button" id="csvSugerencias">Sugerencias</button>
         </div>
         <p class="sub" style="margin-top:14px" id="csvUltimoRespaldo"></p>
@@ -836,7 +843,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <div class="card" style="margin-bottom:0">
       <h3>Resumen en vivo</h3>
       <div class="rowline"><span class="k">Usuarios</span><span class="num" id="resUsuarios">–</span></div>
-      <div class="rowline"><span class="k">Puntos activos</span><span class="num" id="resPuntos">–</span></div>
+      <div class="rowline"><span class="k">Centros de acopio activos</span><span class="num" id="resPuntos">–</span></div>
       <div class="rowline"><span class="k">En revisión</span><span class="num" id="resRevision">–</span></div>
       <div class="rowline"><span class="k">Publicados</span><span class="num" id="resPublicados">–</span></div>
       <div class="rowline"><span class="k">Sugerencias por revisar</span><span class="num" id="resSug">–</span></div>
@@ -883,7 +890,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por punto · v3.13 Centro de mando · v3.12 filtros y scroll en Puntos illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.17 mapa real Pulso nacional (Leaflet + Esri) y Centros de acopio · v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por centro de acopio · v3.13 Centro de mando · v3.12 filtros y scroll en Centros de acopio illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1345,11 +1352,49 @@ function cargarMando(){
 }
 
 
+
+/* v3.17: mapa REAL interactivo del Pulso nacional (Leaflet + Esri World
+   Street Map, sin llave). Zonas en su lugar real; Martínez piloto latiendo;
+   demás referencia sin precios inventados. */
+var pulsoMapaObj=null;
+function pintarMapaPulsoReal(){
+  var caja=$("pulsoMapa"); if(!caja) return;
+  if(pulsoMapaObj){ setTimeout(function(){try{pulsoMapaObj.invalidateSize();}catch(e){}},120); return; }
+  var zonas=[
+    ["Martínez, Ver.",20.06,-97.06,1,"right"],["Álamo, Ver.",20.91,-97.68,0,"left"],
+    ["Colima",19.24,-103.72,0,"left"],["Michoacán",19.09,-102.35,0,"bottom"],
+    ["Tamaulipas",23.74,-99.15,0,"right"],["Yucatán",20.97,-89.62,0,"top"],
+    ["San Luis Potosí",22.16,-100.98,0,"left"],["Nuevo León",25.69,-100.32,0,"top"],
+    ["Oaxaca",17.07,-96.72,0,"bottom"],["Puebla",19.04,-98.20,0,"left"],
+    ["Tabasco",17.99,-92.93,0,"right"],["Chiapas",16.75,-93.12,0,"right"]];
+  cargarLeaflet().then(function(L){
+    if(pulsoMapaObj) return;
+    caja.innerHTML='<div id="pulsoLeaflet" aria-label="Mapa real de México, zonas citrícolas"></div>';
+    pulsoMapaObj=L.map("pulsoLeaflet",{scrollWheelZoom:false,zoomSnap:0.25});
+    pulsoMapaObj.fitBounds([[14.2,-118.5],[32.8,-86.2]]);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      {attribution:"Esri World Street Map",maxZoom:18}).addTo(pulsoMapaObj);
+    zonas.forEach(function(z){
+      var m;
+      if(z[3]){
+        m=L.marker([z[1],z[2]],{icon:L.divIcon({className:"",html:'<div class="pulso-pulse">★</div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(pulsoMapaObj);
+      }else{
+        m=L.circleMarker([z[1],z[2]],{radius:7,color:"#fff",weight:2.5,fillColor:"#64748b",fillOpacity:.95}).addTo(pulsoMapaObj);
+      }
+      m.bindTooltip((z[3]?"★ ":"")+z[0],{permanent:true,direction:z[4],className:"pulso-lbl"+(z[3]?" pilot":""),
+        offset:z[4]==="top"?[0,-10]:z[4]==="bottom"?[0,10]:z[4]==="left"?[-10,0]:[10,0]});
+      m.bindPopup("<b>"+z[0]+"</b><br>"+(z[3]?"Piloto activo · precio real publicado":"Zona de referencia · sin precio en SIMA todavía"));
+    });
+    setTimeout(function(){try{pulsoMapaObj.invalidateSize();}catch(e){}},150);
+  }).catch(function(){
+    caja.innerHTML='<p class="sub" style="padding:18px">Mapa real no disponible sin conexión. Martínez sigue siendo el piloto activo.</p>';
+  });
+}
+
 /* ---------- Pulso nacional v3.15/v3.16 etiquetas: real Martínez, resto referencia ---------- */
 function cargarPulso(){
   if (!cliente || !simaUsuario) return;
-  var zonas=[["Martínez, Ver.",72,61,1],["Álamo, Ver.",71,48,0],["Colima",29,58,0],["Michoacán",39,71,0],["Tamaulipas",63,31,0],["Yucatán",87,38,0],["San Luis Potosí",45,41,0],["Nuevo León",54,20,0],["Oaxaca",56,81,0],["Puebla",50,62,0],["Tabasco",80,72,0],["Chiapas",74,86,0]];
-  $("pulsoMapa").innerHTML=zonas.map(function(z){return '<div class="pulso-zona'+(z[3]?' activa':'')+'" style="left:'+z[1]+'%;top:'+z[2]+'%"><i></i>'+z[0]+'</div>';}).join("");
+  pintarMapaPulsoReal();
   var qPrecio=cliente.from("vista_precios_publicos").select("cultivo,variedad,municipio,fecha,precio_promedio_kg,reportes").order("fecha",{ascending:false}).limit(20);
   var qRep=cliente.from("reportes_precio").select("precio_kg,fecha_corte,created_at,estado").eq("estado","aprobado").gt("precio_kg",0).order("created_at",{ascending:false}).limit(500);
   Promise.all([qPrecio,qRep]).then(function(rs){
