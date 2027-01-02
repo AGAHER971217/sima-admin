@@ -428,6 +428,30 @@ table td,table th{font-variant-numeric:tabular-nums}
 .cd-barra .fill{height:100%;background:linear-gradient(90deg,#16A34A,#B7D94A);border-radius:999px}
 .cd-goes{width:100%;border-radius:14px;display:block}
 .cd-zona{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+/* ===== v3.19 Fluxora: centro de datos despierta ===== */
+.fx-hero{background:#020b06;color:#eafff1;border:1px solid #1f7a4d;border-radius:24px;padding:20px;overflow:hidden;background-image:linear-gradient(rgba(183,217,74,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(183,217,74,.06) 1px,transparent 1px);background-size:42px 42px;margin-bottom:14px}
+.fx-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start}
+.fx-top h2{color:#d9f99d;margin:0;font-size:28px;letter-spacing:.04em}
+.fx-sub{color:#a7c4b5;font-family:monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-top:4px}
+.fx-live{background:#B7D94A;color:#10240a;font-weight:900;border-radius:999px;padding:9px 16px;font-family:monospace;font-size:12px;letter-spacing:.1em}
+.fx-live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#14532d;margin-right:7px;animation:fxBlink 1.4s infinite}
+@keyframes fxBlink{50%{opacity:.25}}
+.fx-grid{display:grid;grid-template-columns:250px 1fr 250px;gap:16px;margin-top:16px;align-items:stretch}
+.fx-side{background:rgba(3,25,15,.88);border:1px solid rgba(74,222,128,.45);border-radius:18px;padding:16px}
+.fx-side .cd-kpi{background:transparent;border:0;border-bottom:1px solid rgba(134,239,172,.25);border-radius:0;padding:10px 0}
+.fx-side .cd-kpi:last-child{border-bottom:0}
+.fx-side .cd-kpi b{color:#fde68a;font-size:28px}
+.fx-side .sub{color:#a7c4b5}
+.fx-core{position:relative;min-height:380px;border:1px solid rgba(183,217,74,.35);border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(183,217,74,.14),rgba(2,11,6,.2) 62%);overflow:hidden}
+#fxCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx-core-label{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none}
+.fx-core-label b{display:block;font-size:20px;letter-spacing:.06em}
+.fx-core-label span{color:#bef264;font-family:monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.fx-wake{height:6px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:14px}
+.fx-wake i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16A34A,#B7D94A,#F5B841);border-radius:999px;transition:width .2s linear}
+@media(max-width:980px){.fx-grid{grid-template-columns:1fr}.fx-core{order:-1;min-height:340px}}
+@media(prefers-reduced-motion:reduce){.fx-live i{animation:none}.fx-wake i{transition:none}}
+
 
 /* v3.17 mapa real Pulso nacional */
 #pulsoLeaflet{height:420px;border-radius:18px;z-index:0;background:#0d1b2e}
@@ -683,16 +707,28 @@ table td,table th{font-variant-numeric:tabular-nums}
 
 
     <section class="sec" id="sec-datos">
-      <div class="card">
-        <h2>Centro de datos</h2>
-        <p class="sub">Todos los datos de SIMA en una vista, con qué significa cada uno. Solo administrador. Promedios y conteos: sin exponer productores.</p>
-        <div class="cd-kpis">
-          <div class="cd-kpi"><span class="sub">Precio municipal</span><b id="cdPrecio">–</b><span id="cdPrecioFecha">Cargando…</span></div>
-          <div class="cd-kpi"><span class="sub">Reportes aprobados hoy</span><b id="cdAprobadosHoy">–</b><span>meta real 30–100/día</span></div>
-          <div class="cd-kpi"><span class="sub">En revisión</span><b id="cdRevision">–</b><span>cola de verificación</span></div>
-          <div class="cd-kpi"><span class="sub">Centros activos</span><b id="cdCentros">–</b><span>centros de acopio</span></div>
-          <div class="cd-kpi"><span class="sub">Usuarios</span><b id="cdUsuarios">–</b><span>registrados</span></div>
+      <div class="fx-hero" aria-label="SIMA centro de datos en vivo">
+        <div class="fx-top">
+          <div><h2>SIMA / LIVE SYSTEMS</h2><div class="fx-sub">Centro de datos · Martínez de la Torre latiendo</div></div>
+          <div class="fx-live"><i></i><span id="fxEstado">DESPERTANDO…</span></div>
         </div>
+        <div class="fx-grid">
+          <div class="fx-side">
+            <div class="cd-kpi"><span class="sub">Precio municipal</span><b id="cdPrecio">–</b><span id="cdPrecioFecha">Cargando…</span></div>
+            <div class="cd-kpi"><span class="sub">Reportes aprobados hoy</span><b id="cdAprobadosHoy">–</b><span>meta real 30–100/día</span></div>
+          </div>
+          <div class="fx-core">
+            <canvas id="fxCanvas" aria-hidden="true"></canvas>
+            <div class="fx-core-label"><b>Martínez de la Torre</b><span id="fxFase">Encendiendo sistemas</span></div>
+          </div>
+          <div class="fx-side">
+            <div class="cd-kpi"><span class="sub">En revisión</span><b id="cdRevision">–</b><span>cola de verificación</span></div>
+            <div class="cd-kpi"><span class="sub">Centros activos</span><b id="cdCentros">–</b><span>centros de acopio</span></div>
+            <div class="cd-kpi"><span class="sub">Usuarios</span><b id="cdUsuarios">–</b><span>registrados</span></div>
+          </div>
+        </div>
+        <div class="fx-wake" aria-hidden="true"><i id="fxWakeBar"></i></div>
+        <p class="sub" style="color:#a7c4b5;margin:12px 0 0">Todos los datos de SIMA en una vista, con qué significa cada uno. Solo administrador. Promedios y conteos: sin exponer productores.</p>
         <div class="cd-significa" id="cdPulsoSignifica">Qué significa: cargando datos en vivo…</div>
       </div>
       <div class="cd-grid">
@@ -941,7 +977,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.18 Centro de datos con Qué significa · v3.17 mapa real Pulso nacional (Leaflet + Esri) y Centros de acopio · v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por centro de acopio · v3.13 Centro de mando · v3.12 filtros y scroll en Centros de acopio illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.19 Fluxora esfera de partículas y despertar 8s en Centro de datos · v3.18 Centro de datos con Qué significa · v3.17 mapa real Pulso nacional (Leaflet + Esri) y Centros de acopio · v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por centro de acopio · v3.13 Centro de mando · v3.12 filtros y scroll en Centros de acopio illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1198,6 +1234,7 @@ function irSeccion(nombre, forzar){
   var secs = document.querySelectorAll("main section.sec");
   for (var j = 0; j < secs.length; j++) secs[j].classList.toggle("activo", secs[j].id === "sec-" + nombre);
   if (!simaUsuario || simaRolDB !== "administrador") return;
+  if (nombre === "datos") iniciarFluxora(); else detenerFluxora();
   if (forzar) cargado[nombre] = false;
   if (cargado[nombre]) { if (nombre === "puntos") pintarMapaPuntos(); return; }
   cargado[nombre] = true;
@@ -1478,6 +1515,63 @@ function cargarPulso(){
   }).catch(function(){$("pulsoTendencia").textContent="No se pudieron cargar los datos en vivo.";});
 }
 
+
+
+/* ---------- v3.19 Fluxora: esfera de partículas, despertar 8s ---------- */
+var fxRAF=null, fxInicio=0, fxPuntos=null;
+function detenerFluxora(){ if(fxRAF) cancelAnimationFrame(fxRAF); fxRAF=null; }
+function iniciarFluxora(){
+  var cv=document.getElementById("fxCanvas"); if(!cv) return;
+  detenerFluxora(); fxInicio=performance.now();
+  var reducido=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fxPuntos){ fxPuntos=[]; var N=420, ga=Math.PI*(3-Math.sqrt(5));
+    for(var i=0;i<N;i++){ var y=1-(i/(N-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), th=ga*i;
+      fxPuntos.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,s:.7+((i*37)%10)/14}); } }
+  var fases=["Encendiendo sistemas","Leyendo reportes verificados","Zonas y tendencia","Clima y satélite GOES","SIMA despierto"];
+  function dibujar(ahora){
+    var sec=document.getElementById("sec-datos");
+    if(!sec || !sec.classList.contains("activo")){ fxRAF=null; return; }
+    var caja=cv.parentElement.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var W=Math.max(280,Math.round(caja.width)), H=Math.max(300,Math.round(caja.height));
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    var ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var t=reducido?8:(ahora-fxInicio)/1000;
+    var wake=reducido?1:Math.min(1,t/8), ease=1-Math.pow(1-wake,3);
+    var bar=document.getElementById("fxWakeBar"); if(bar) bar.style.width=(wake*100)+"%";
+    var fase=document.getElementById("fxFase"), estado=document.getElementById("fxEstado");
+    var idx=Math.min(fases.length-1,Math.floor(wake*fases.length));
+    if(fase) fase.textContent=fases[idx];
+    if(estado) estado.textContent=wake>=1?"EN VIVO":"DESPERTANDO "+Math.ceil(8-t)+"s";
+    var cx=W/2, cy=H/2-14, R=Math.min(W,H)*0.34*(0.35+0.65*ease)*(1+0.018*Math.sin(ahora/420));
+    var rot=reducido?0.6:ahora/5200, tilt=0.42, cr=Math.cos(rot), sr=Math.sin(rot), ct=Math.cos(tilt), st=Math.sin(tilt);
+    /* arcos amarillo-verdosos */
+    ctx.lineWidth=1.4;
+    for(var a=0;a<3;a++){ ctx.beginPath();
+      ctx.strokeStyle="rgba(183,217,74,"+(0.16+0.22*ease)+")";
+      ctx.ellipse(cx,cy,R*(1.12+a*0.13),R*(0.42+a*0.1),-0.35+a*0.32,(reducido?0:ahora/900)+a*2.1,(reducido?4.4:ahora/900)+a*2.1+3.6*ease);
+      ctx.stroke(); }
+    var vis=Math.floor(fxPuntos.length*(0.12+0.88*ease));
+    for(var i=0;i<vis;i++){ var q=fxPuntos[i];
+      var x=q.x*cr-q.z*sr, z=q.x*sr+q.z*cr, y=q.y*ct-z*st; z=q.y*st+z*ct;
+      var esc=1/(1.9-z*0.55), px=cx+x*R*esc*1.55, py=cy+y*R*esc*1.55;
+      var luz=0.25+0.75*((z+1)/2);
+      ctx.beginPath(); ctx.arc(px,py,q.s*(0.7+luz),0,6.283);
+      ctx.fillStyle=i%17===0?"rgba(245,184,65,"+(0.35+0.6*luz*ease)+")":"rgba(183,217,74,"+(0.18+0.72*luz*ease)+")";
+      ctx.fill(); }
+    /* núcleo Martínez */
+    var pulso=reducido?0:0.5+0.5*Math.sin(ahora/380);
+    ctx.beginPath(); ctx.arc(cx,cy,5+3*pulso*ease,0,6.283); ctx.fillStyle="#F5B841"; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,(16+22*pulso)*ease,0,6.283); ctx.strokeStyle="rgba(245,184,65,"+(0.45*(1-pulso)*ease)+")"; ctx.stroke();
+    if(!reducido && !document.hidden) fxRAF=requestAnimationFrame(dibujar);
+    else if(!reducido){ fxRAF=requestAnimationFrame(dibujar); }
+  }
+  fxRAF=requestAnimationFrame(dibujar);
+}
+document.addEventListener("visibilitychange",function(){
+  var sec=document.getElementById("sec-datos");
+  if(!document.hidden && sec && sec.classList.contains("activo") && simaRolDB==="administrador") iniciarFluxora();
+});
 
 /* ---------- Centro de datos v3.18: datos reales + Qué significa ---------- */
 function cdMediana(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y;}); return b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2; }
