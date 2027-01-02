@@ -256,7 +256,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07)}
   .wrap{padding:14px 14px 30px}
   nav.menu{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:28px;padding:8px 6px;overflow:visible;background:rgba(16,25,43,.82);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   nav.menu button{flex:1;min-height:58px;border-radius:20px;font-size:11px;padding:7px 2px}
-  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"],nav.menu button[data-sec="analisis"],nav.menu button[data-sec="mando"],nav.menu button[data-sec="pulso"]{display:none}
+  nav.menu button[data-sec="usuarios"],nav.menu button[data-sec="mov"],nav.menu button[data-sec="resp"],nav.menu button[data-sec="analisis"],nav.menu button[data-sec="mando"],nav.menu button[data-sec="pulso"],nav.menu button[data-sec="datos"]{display:none}
   nav.menu button[data-sec="panel"]{order:1}
   nav.menu button[data-sec="sug"]{order:2}
   nav.menu button[data-sec="verif"]{order:3;flex:0 0 76px}
@@ -415,6 +415,20 @@ table td,table th{font-variant-numeric:tabular-nums}
 .pulso-banda span{position:absolute;top:-4px;width:4px;height:26px;background:#fff;border-radius:2px}
 .ambar{color:#f59e0b;font-weight:800}
 @media(max-width:760px){.pulso-mapa{min-height:400px}.pulso-zona{font-size:9px;padding:2px 4px 3px}.pulso-zona i{width:9px;height:9px}}
+
+/* ===== v3.18 Centro de datos ===== */
+.cd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.cd-kpi{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:16px;padding:14px}
+.cd-kpi b{display:block;font-size:24px;margin:4px 0}
+.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.cd-grid{grid-template-columns:1fr}}
+.cd-significa{background:rgba(34,197,94,.10);border-left:4px solid #22C55E;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.cd-barra{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.cd-barra .track{flex:1;height:14px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.cd-barra .fill{height:100%;background:linear-gradient(90deg,#16A34A,#B7D94A);border-radius:999px}
+.cd-goes{width:100%;border-radius:14px;display:block}
+.cd-zona{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+
 /* v3.17 mapa real Pulso nacional */
 #pulsoLeaflet{height:420px;border-radius:18px;z-index:0;background:#0d1b2e}
 @media(max-width:760px){#pulsoLeaflet{height:400px}}
@@ -506,6 +520,7 @@ table td,table th{font-variant-numeric:tabular-nums}
     <button type="button" data-sec="panel" class="activo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel general</button>
     <button type="button" data-sec="mando"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Centro de mando</button>
     <button type="button" data-sec="pulso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Pulso nacional</button>
+    <button type="button" data-sec="datos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Centro de datos</button>
     <button type="button" data-sec="verif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verificar <span class="n" id="navVerif">–</span></button>
     <button type="button" data-sec="usuarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuarios y roles</button>
     <button type="button" data-sec="puntos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Centros de acopio</button>
@@ -663,6 +678,41 @@ table td,table th{font-variant-numeric:tabular-nums}
             <p class="sub" style="margin-top:10px">Proyecto académico desarrollado en el ITSMT · TecNM · SIMA Cítricos</p>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <section class="sec" id="sec-datos">
+      <div class="card">
+        <h2>Centro de datos</h2>
+        <p class="sub">Todos los datos de SIMA en una vista, con qué significa cada uno. Solo administrador. Promedios y conteos: sin exponer productores.</p>
+        <div class="cd-kpis">
+          <div class="cd-kpi"><span class="sub">Precio municipal</span><b id="cdPrecio">–</b><span id="cdPrecioFecha">Cargando…</span></div>
+          <div class="cd-kpi"><span class="sub">Reportes aprobados hoy</span><b id="cdAprobadosHoy">–</b><span>meta real 30–100/día</span></div>
+          <div class="cd-kpi"><span class="sub">En revisión</span><b id="cdRevision">–</b><span>cola de verificación</span></div>
+          <div class="cd-kpi"><span class="sub">Centros activos</span><b id="cdCentros">–</b><span>centros de acopio</span></div>
+          <div class="cd-kpi"><span class="sub">Usuarios</span><b id="cdUsuarios">–</b><span>registrados</span></div>
+        </div>
+        <div class="cd-significa" id="cdPulsoSignifica">Qué significa: cargando datos en vivo…</div>
+      </div>
+      <div class="cd-grid">
+        <div class="card"><h2>Zonas · ¿dónde pagaron mejor?</h2><div id="cdZonas"><p class="vacio">Cargando zonas…</p></div>
+          <div class="cd-significa">Qué significa: solo salen zonas con 3+ reportes aprobados de 2+ centros el mismo día. Si una zona no sale, no es que pague mal: faltan reportes para publicarla sin exponer a nadie.</div></div>
+        <div class="card"><h2>Tendencia 30 días</h2><div id="cdTendencia"><p class="vacio">Cargando tendencia…</p></div>
+          <div class="cd-significa" id="cdTendenciaSignifica">Qué significa: cada barra es el promedio aprobado del día. Varios días seguidos en la misma dirección es tendencia; un solo día raro puede ser un reporte atípico.</div></div>
+        <div class="card"><h2>Calidad del dato</h2><div id="cdCalidad"><p class="vacio">Cargando calidad…</p></div>
+          <div class="cd-significa">Qué significa: la banda ±75% solo marca ámbar, nunca bloquea ni decide el precio. Un reporte raro no mueve el promedio solo; varios simultáneos coincidiendo sí merecen revisión humana antes de aprobar.</div></div>
+        <div class="card"><h2>Clima y satélite GOES</h2>
+          <img class="cd-goes" id="cdGoes" alt="Nubes sobre México, satélite GOES-19" loading="lazy">
+          <p class="sub">GOES-19 México GeoColor · CIRA/NOAA, cada 10 min. De noche se ve oscuro con luces: es el modo nocturno, no falla.</p>
+          <div id="cdClima"><p class="vacio">Cargando clima de Martínez…</p></div>
+          <div class="cd-significa">Qué significa: nube y lluvia sobre Martínez anticipan corte y flete difíciles; úsalo para leer el precio del día, no como pronóstico de precio.</div></div>
+        <div class="card"><h2>Mi huerta agregado</h2>
+          <p class="vacio">Sin datos todavía: Mi huerta y Contar fruta/rejas se guardan solo en el teléfono de cada productor, no en el servidor. Cuando se autorice subir agregados anónimos, aquí saldrán costos y cosecha estimada sin nombres.</p>
+          <div class="cd-significa">Qué significa: hoy SIMA sabe el precio de venta; el costo real por kilo lo sabe cada productor en su teléfono. Ese agregado es el siguiente dato valioso.</div></div>
+        <div class="card"><h2>Fuentes y fases</h2>
+          <p class="sub">Hoy: reportes verificados foto+GPS+radio+revisión, zonas, clima Open-Meteo y GOES NOAA. Siguiente: estación GOES propia y sensores con el mecatrónico, conteo con cámara/dron, agregado anónimo de Mi huerta.</p>
+          <div class="cd-significa">Qué significa: cada fuente nueva entra marcada con su origen; ningún dato estimado se presenta como real.</div></div>
       </div>
     </section>
 
@@ -884,13 +934,14 @@ table td,table th{font-variant-numeric:tabular-nums}
     <h3 id="hojaMasTitulo">Más</h3>
     <button type="button" class="fila" data-mas="mando"><span class="ic" style="background:#16A34A"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>Centro de mando<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="pulso"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Pulso nacional<span class="chev">›</span></button>
+    <button type="button" class="fila" data-mas="datos"><span class="ic" style="background:#0EA5E9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/></svg></span>Centro de datos<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="usuarios"><span class="ic" style="background:#3B82F6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Usuarios y roles<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="mov"><span class="ic" style="background:#F59E0B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Movimientos<span class="chev">›</span></button>
     <button type="button" class="fila" data-mas="analisis"><span class="ic" style="background:#8B5CF6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span><span>Análisis</span></button>
     <button type="button" class="fila" data-mas="resp"><span class="ic" style="background:#22C55E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>Respaldos / CSV<span class="chev">›</span></button>
   </div>
 </div>
-<footer>Panel Admin SIMA v3.17 mapa real Pulso nacional (Leaflet + Esri) y Centros de acopio · v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por centro de acopio · v3.13 Centro de mando · v3.12 filtros y scroll en Centros de acopio illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
+<footer>Panel Admin SIMA v3.18 Centro de datos con Qué significa · v3.17 mapa real Pulso nacional (Leaflet + Esri) y Centros de acopio · v3.16 etiquetas Pulso separadas · v3.15 Pulso nacional · v3.14 radio y nombre editables por centro de acopio · v3.13 Centro de mando · v3.12 filtros y scroll en Centros de acopio illos data-viz híbrido iOS con Análisis, alertas configurables, velas pro, reporte semanal, respaldo JSON y temas Claro/Oscuro/Verde · SIMA Cítricos · Los datos se leen en vivo de Supabase · Sin modo invitado, sin registro, sin reporte de precios</footer>
 
 <script src="./vendor/supabase-js.min.js"></script>
 <script>
@@ -1135,7 +1186,7 @@ function hidratarFotosPanel(raiz){
 }
 
 /* ---------- Navegación con hash y carga por sección ---------- */
-var SECCIONES = ["panel", "mando", "pulso", "verif", "usuarios", "puntos", "sug", "mov", "analisis", "resp"];
+var SECCIONES = ["panel", "mando", "pulso", "datos", "verif", "usuarios", "puntos", "sug", "mov", "analisis", "resp"];
 function irSeccion(nombre, forzar){
   if (SECCIONES.indexOf(nombre) === -1) nombre = "panel";
   seccionActual = nombre;
@@ -1143,7 +1194,7 @@ function irSeccion(nombre, forzar){
   var botones = document.querySelectorAll("#menu button[data-sec]");
   for (var i = 0; i < botones.length; i++) botones[i].classList.toggle("activo", botones[i].getAttribute("data-sec") === nombre);
   var btnMas = document.getElementById("btnMas");
-  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp" || nombre === "analisis" || nombre === "mando" || nombre === "pulso");
+  if (btnMas) btnMas.classList.toggle("activo", nombre === "usuarios" || nombre === "mov" || nombre === "resp" || nombre === "analisis" || nombre === "mando" || nombre === "pulso" || nombre === "datos");
   var secs = document.querySelectorAll("main section.sec");
   for (var j = 0; j < secs.length; j++) secs[j].classList.toggle("activo", secs[j].id === "sec-" + nombre);
   if (!simaUsuario || simaRolDB !== "administrador") return;
@@ -1153,6 +1204,7 @@ function irSeccion(nombre, forzar){
   if (nombre === "panel") cargarPanel();
   if (nombre === "mando") cargarMando();
   if (nombre === "pulso") cargarPulso();
+  if (nombre === "datos") cargarCentroDatos();
   if (nombre === "verif") cargarCola();
   if (nombre === "usuarios") cargarUsuarios();
   if (nombre === "puntos") cargarPuntos();
@@ -1424,6 +1476,86 @@ function cargarPulso(){
       $("pulsoTendencia").textContent="Sin reportes aprobados legibles para tendencia; se muestra la referencia real de Martínez.";
     }
   }).catch(function(){$("pulsoTendencia").textContent="No se pudieron cargar los datos en vivo.";});
+}
+
+
+/* ---------- Centro de datos v3.18: datos reales + Qué significa ---------- */
+function cdMediana(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y;}); return b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2; }
+function cargarCentroDatos(){
+  if (!cliente || !simaUsuario || simaRolDB !== "administrador") return;
+  var img=$("cdGoes"); if(img) img.src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/mex/GEOCOLOR/500x500.jpg?t="+Math.floor(Date.now()/600000);
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=20.06&longitude=-97.055&daily=temperature_2m_max,precipitation_probability_max&timezone=America%2FMexico_City&forecast_days=3")
+    .then(function(r){return r.json();}).then(function(d){
+      var t=d&&d.daily; if(!t){$("cdClima").innerHTML="<p class='vacio'>Clima no disponible ahorita.</p>";return;}
+      var h=""; for(var i=0;i<t.time.length;i++){h+="<div class='cd-zona'><span>"+esc(String(t.time[i]).slice(5))+"</span><b>"+Math.round(t.temperature_2m_max[i])+"°C · lluvia "+(t.precipitation_probability_max[i]==null?"–":t.precipitation_probability_max[i]+"%")+"</b></div>";}
+      $("cdClima").innerHTML=h+"<p class='sub'>Martínez de la Torre · Open-Meteo</p>";
+    }).catch(function(){$("cdClima").innerHTML="<p class='vacio'>Clima no disponible ahorita.</p>";});
+  var desde=new Date(Date.now()-30*864e5).toISOString();
+  var qPrecio=cliente.from("vista_precios_publicos").select("cultivo,variedad,municipio,fecha,precio_promedio_kg,reportes").order("fecha",{ascending:false}).limit(20);
+  var qZona=cliente.from("vista_precios_zona").select("*").order("fecha",{ascending:false}).limit(30);
+  var qRep=cliente.from("reportes_precio").select("precio_kg,fecha_corte,created_at,estado,id_usuario,id_punto").gte("created_at",desde).order("created_at",{ascending:false}).limit(1000);
+  var qU=cliente.from("usuarios").select("id_usuario",{count:"exact",head:true});
+  var qP=cliente.from("puntos_captura").select("id_punto",{count:"exact",head:true}).eq("activo",true);
+  Promise.all([qPrecio,qZona,qRep,qU,qP]).then(function(rs){
+    var filas=(!rs[0].error&&rs[0].data)?rs[0].data:[], fila=null;
+    for(var i=0;i<filas.length;i++){if(String(filas[i].municipio||"").indexOf("Mart")===0){fila=filas[i];break;}}
+    if(!fila&&filas.length)fila=filas[0];
+    var ref=fila?Number(fila.precio_promedio_kg):null;
+    if(fila){$("cdPrecio").textContent="$"+ref.toFixed(2)+"/kg";$("cdPrecioFecha").textContent=String(fila.cultivo||"")+" "+String(fila.variedad||"")+" · "+String(fila.fecha).slice(0,10)+" · "+fila.reportes+" reportes";}
+    else{$("cdPrecio").textContent="Sin publicar";$("cdPrecioFecha").textContent="faltan 3+ aprobados del día";}
+    var reps=(!rs[2].error&&rs[2].data)?rs[2].data:[];
+    var hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
+    var aprobados=reps.filter(function(r){return r.estado==="aprobado"&&Number(r.precio_kg)>0;});
+    var enRev=reps.filter(function(r){return r.estado==="en_revision";});
+    var aprobHoy=aprobados.filter(function(r){return String(r.fecha_corte||r.created_at||"").slice(0,10)===hoy;});
+    $("cdAprobadosHoy").textContent=String(aprobHoy.length);
+    $("cdRevision").textContent=String(enRev.length);
+    $("cdCentros").textContent=rs[4].error?"–":String(rs[4].count);
+    $("cdUsuarios").textContent=rs[3].error?"–":String(rs[3].count);
+    $("cdPulsoSignifica").textContent="Qué significa: "+(fila?("el precio publicado es promedio municipal de "+fila.reportes+" reportes aprobados, sin exponer a nadie. "):"aún no hay precio publicable hoy; se necesitan 3+ aprobados. ")+(aprobHoy.length>=30?"El volumen de hoy ya es muestra fuerte.":aprobHoy.length>=3?"Hay piso para publicar; la meta real es 30–100 reportes al día para que el promedio pese.":"Con menos de 3 aprobados hoy no se publica precio: el piso protege a los productores.")+(enRev.length?" Hay "+enRev.length+" en revisión esperando persona.":" La cola de revisión está limpia.");
+    var zonas=(!rs[1].error&&rs[1].data)?rs[1].data:[];
+    if(zonas.length){
+      var ultima=String(zonas[0].fecha||"").slice(0,10);
+      var zh=zonas.filter(function(z){return String(z.fecha||"").slice(0,10)===ultima;}).map(function(z){
+        var precio=Number(z.precio_promedio_kg||z.precio_kg||z.promedio_kg||0);
+        return "<div class='cd-zona'><span>"+esc(String(z.zona||z.nombre_zona||"Zona"))+" · "+esc(ultima)+"</span><b>"+(precio?"$"+precio.toFixed(2)+"/kg":"–")+" · "+(z.reportes||"–")+" reportes</b></div>";
+      }).join("");
+      $("cdZonas").innerHTML=zh;
+    } else {
+      $("cdZonas").innerHTML="<p class='vacio'>Sin zona publicable en la última lectura (3+ reportes de 2+ centros por zona/día).</p>";
+    }
+    var porDia={};
+    aprobados.forEach(function(r){var d=String(r.fecha_corte||r.created_at||"").slice(0,10); if(!d)return; (porDia[d]=porDia[d]||[]).push(Number(r.precio_kg));});
+    var dias=Object.keys(porDia).sort().slice(-14);
+    if(dias.length){
+      var max=0; dias.forEach(function(d){var a=porDia[d];var pr=a.reduce(function(x,y){return x+y;},0)/a.length; if(pr>max)max=pr;});
+      $("cdTendencia").innerHTML=dias.map(function(d){var a=porDia[d];var pr=a.reduce(function(x,y){return x+y;},0)/a.length;var med=cdMediana(a);
+        return "<div class='cd-barra'><span style='width:74px'>"+esc(d.slice(5))+"</span><span class='track'><span class='fill' style='display:block;width:"+Math.max(4,pr/max*100)+"%'></span></span><b>$"+pr.toFixed(2)+"</b><span class='sub'>med $"+med.toFixed(2)+" · "+a.length+"</span></div>";}).join("");
+      var primero=porDia[dias[0]], ultimo=porDia[dias[dias.length-1]];
+      var p0=primero.reduce(function(x,y){return x+y;},0)/primero.length, p1=ultimo.reduce(function(x,y){return x+y;},0)/ultimo.length;
+      var dif=p0?((p1-p0)/p0*100):0;
+      $("cdTendenciaSignifica").textContent="Qué significa: del primer al último día con datos el promedio va "+(dif>=0?"subiendo +":"bajando ")+dif.toFixed(1)+"%. La mediana junto a cada promedio dice si un precio extremo está jalando la barra; si promedio y mediana se separan, revisa los reportes de ese día.";
+    } else {
+      $("cdTendencia").innerHTML="<p class='vacio'>Sin aprobados en 30 días para tendencia.</p>";
+    }
+    var ambar=0, vistos={}, duplicados=0, porUsuarioHora={};
+    reps.forEach(function(r){
+      var precio=Number(r.precio_kg);
+      if(ref&&precio>0&&(precio<ref*0.25||precio>ref*1.75)) ambar++;
+      var clave=[r.id_usuario,r.id_punto,String(r.fecha_corte||"").slice(0,10),precio].join("|");
+      if(vistos[clave]) duplicados++; else vistos[clave]=1;
+      var uh=String(r.id_usuario||"")+"|"+String(r.created_at||"").slice(0,13);
+      porUsuarioHora[uh]=(porUsuarioHora[uh]||0)+1;
+    });
+    var simultaneos=Object.keys(porUsuarioHora).filter(function(k){return porUsuarioHora[k]>=3;}).length;
+    $("cdCalidad").innerHTML=
+      "<div class='cd-zona'><span>Fuera de banda ±75% (ámbar)</span><b>"+ambar+"</b></div>"+
+      "<div class='cd-zona'><span>Posibles duplicados (misma persona, centro, día y precio)</span><b>"+duplicados+"</b></div>"+
+      "<div class='cd-zona'><span>Ráfagas simultáneas (3+ en una hora, misma cuenta)</span><b>"+simultaneos+"</b></div>"+
+      "<p class='sub'>Últimos 30 días, "+reps.length+" reportes leídos. Banda sobre "+(ref?"$"+ref.toFixed(2)+"/kg":"sin referencia publicada")+".</p>";
+  }).catch(function(){
+    $("cdPulsoSignifica").textContent="Qué significa: no se pudieron cargar los datos en vivo; revisa conexión y actualiza.";
+  });
 }
 
 /* ---------- Conteos vivos + saludo de Simón ---------- */
